@@ -1,0 +1,15 @@
+{
+  "claim_id": "CLM-3001",
+  "decision": "approve",
+  "approved_amount_usd": 198.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205",
+    "EX-204",
+    "EX-206",
+    "EX-201"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Daniel,\n\nThe recommended reimbursement is $198.00 USD. The documented expense is within the applicable policy limits. A finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "none"
+}

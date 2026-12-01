@@ -1,0 +1,17 @@
+{
+  "claim_id": "CLM-3006",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205",
+    "EX-204",
+    "EX-206",
+    "EX-202"
+  ],
+  "flags": [
+    "missing_receipt"
+  ],
+  "reply_to_employee": "Hi Omar,\n\nMore information is needed to review this expense. Please supply a receipt showing the vendor, date and amount. Please provide the requested information to Finance Operations for another review.\n\nFinance Operations",
+  "escalate_to": "none"
+}

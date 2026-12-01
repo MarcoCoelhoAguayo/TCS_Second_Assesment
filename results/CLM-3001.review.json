@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-01T00:27:45.268269+00:00",
+  "claim_digest": "ea14301bd376cf2ffe6159a42e6754a81d9abd47fbd159b671a326c26a5a9115",
+  "facts": {
+    "kind": "meal",
+    "evidence": "Lunch with two people from Acme Corp (Jim Rowe and Lena Park) to talk through their renewal. Receipt attached. No alcohol.",
+    "sources": {
+      "attendees": "two people from Acme Corp (Jim Rowe and Lena Park)",
+      "attendees_documented": "Jim Rowe and Lena Park",
+      "business_purpose": "to talk through their renewal",
+      "alcohol_present": "No alcohol"
+    },
+    "attendees": 3,
+    "attendees_documented": true,
+    "business_purpose": true,
+    "alcohol_present": false,
+    "alcohol_amount": null,
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": null,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3001",
+    "decision": "approve",
+    "approved_amount_usd": 198.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-201"
+    ],
+    "flags": [],
+    "reply_to_employee": "Hi Daniel,\n\nThe recommended reimbursement is $198.00 USD. The documented expense is within the applicable policy limits. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    },
+    {
+      "step": 3,
+      "check": "filing deadline"
+    },
+    {
+      "step": 4,
+      "check": "split equipment purchases"
+    },
+    {
+      "step": 5,
+      "check": "documentation and pre-approval"
+    },
+    {
+      "step": 6,
+      "check": "convert, exclude non-reimbursable items, then category caps"
+    },
+    {
+      "step": 7,
+      "check": "monthly cap using the unchanged employee snapshot"
+    },
+    {
+      "step": 8,
+      "check": "recommend approval"
+    }
+  ],
+  "reason": "The documented expense is within the applicable policy limits."
+}

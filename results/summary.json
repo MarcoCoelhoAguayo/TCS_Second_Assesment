@@ -1,0 +1,72 @@
+[
+  {
+    "claim_id": "CLM-3001",
+    "decision": "approve",
+    "approved_amount_usd": 198.0,
+    "escalate_to": "none",
+    "cost_usd": 0.035005249999999995
+  },
+  {
+    "claim_id": "CLM-3002",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "escalate_to": "none",
+    "cost_usd": 0.1502116
+  },
+  {
+    "claim_id": "CLM-3003",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "escalate_to": "manager",
+    "cost_usd": 0.02449685
+  },
+  {
+    "claim_id": "CLM-3004",
+    "decision": "needs_info",
+    "approved_amount_usd": 0.0,
+    "escalate_to": "none",
+    "cost_usd": 0.0260888
+  },
+  {
+    "claim_id": "CLM-3005",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "escalate_to": "compliance",
+    "cost_usd": 0.028840049999999996
+  },
+  {
+    "claim_id": "CLM-3006",
+    "decision": "needs_info",
+    "approved_amount_usd": 0.0,
+    "escalate_to": "none",
+    "cost_usd": 0.029426049999999995
+  },
+  {
+    "claim_id": "CLM-3007",
+    "decision": "reject",
+    "approved_amount_usd": 0.0,
+    "escalate_to": "none",
+    "cost_usd": 0.0241176
+  },
+  {
+    "claim_id": "CLM-3008",
+    "decision": "reject",
+    "approved_amount_usd": 0.0,
+    "escalate_to": "none",
+    "cost_usd": 0.0224627
+  },
+  {
+    "claim_id": "CLM-3009",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "escalate_to": "finance-controller",
+    "cost_usd": 0.02852775
+  },
+  {
+    "claim_id": "CLM-3010",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "escalate_to": "none",
+    "cost_usd": 0.07544695
+  }
+]

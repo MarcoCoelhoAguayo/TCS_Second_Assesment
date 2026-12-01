@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-01T00:28:14.588788+00:00",
+  "claim_digest": "3055b03c064cc388820bc780d9e344c4c0476b2afd30f53154d0d76d4efe4fb0",
+  "facts": {
+    "kind": "equipment",
+    "evidence": "Noise-cancelling headphones for the open office. My manager pre-approved it, number above.",
+    "sources": {
+      "kind": "category: equipment",
+      "business_purpose": "Noise-cancelling headphones for the open office"
+    },
+    "attendees": null,
+    "attendees_documented": null,
+    "business_purpose": true,
+    "alcohol_present": null,
+    "alcohol_amount": null,
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": null,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3004",
+    "decision": "needs_info",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-203"
+    ],
+    "flags": [
+      "invalid_preapproval"
+    ],
+    "reply_to_employee": "Hi Lucas,\n\nMore information is needed to review this expense. Please supply a valid equipment pre-approval on your employee record covering the full same-vendor, same-day purchase total. Please provide the requested information to Finance Operations for another review.\n\nFinance Operations",
+    "escalate_to": "none"
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    },
+    {
+      "step": 3,
+      "check": "filing deadline"
+    },
+    {
+      "step": 4,
+      "check": "split equipment purchases"
+    },
+    {
+      "step": 5,
+      "check": "documentation and pre-approval"
+    }
+  ],
+  "reason": "Please supply a valid equipment pre-approval on your employee record covering the full same-vendor, same-day purchase total."
+}

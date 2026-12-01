@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-01T00:27:57.995385+00:00",
+  "claim_digest": "ff1e865bc82bbb9dabd55195cc15eddd491c1373a4254c593cb9306f4b655955",
+  "facts": {
+    "kind": "hotel",
+    "evidence": "3 nights in London for the customer summit, 14 to 17 February, at GBP 265.00 per night",
+    "sources": {
+      "kind": "Hotel accommodation at The Strand Hotel, London",
+      "nightly_amounts": "at GBP 265.00 per night",
+      "nights": "3 nights in London for the customer summit, 14 to 17 February",
+      "city": "London",
+      "business_purpose": "customer summit"
+    },
+    "attendees": null,
+    "attendees_documented": null,
+    "business_purpose": true,
+    "alcohol_present": null,
+    "alcohol_amount": null,
+    "nights": 3,
+    "nightly_amounts": [
+      "265",
+      "265",
+      "265"
+    ],
+    "city": "London",
+    "days": null,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3003",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-202"
+    ],
+    "flags": [
+      "over_limit",
+      "monthly_cap_exceeded"
+    ],
+    "reply_to_employee": "Hi Asha,\n\nThis expense needs an authorised person's review. The reimbursable amount would exceed your remaining monthly reimbursement cap. Your manager will review the monthly cap exception.\n\nFinance Operations",
+    "escalate_to": "manager",
+    "escalation_reason": "The reimbursable amount would exceed your remaining monthly reimbursement cap."
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    },
+    {
+      "step": 3,
+      "check": "filing deadline"
+    },
+    {
+      "step": 4,
+      "check": "split equipment purchases"
+    },
+    {
+      "step": 5,
+      "check": "documentation and pre-approval"
+    },
+    {
+      "step": 6,
+      "check": "convert, exclude non-reimbursable items, then category caps"
+    },
+    {
+      "step": 7,
+      "check": "monthly cap using the unchanged employee snapshot"
+    }
+  ],
+  "reason": "The reimbursable amount would exceed your remaining monthly reimbursement cap."
+}

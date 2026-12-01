@@ -1,0 +1,14 @@
+{
+  "claim_id": "CLM-3007",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205"
+  ],
+  "flags": [
+    "duplicate"
+  ],
+  "reply_to_employee": "Hi Ravi,\n\nThe recommendation is to decline this expense. This repeats your earlier claim C-9004. Please refer to your earlier claim C-9004 or ask Finance Operations to correct its record.\n\nFinance Operations",
+  "escalate_to": "none"
+}

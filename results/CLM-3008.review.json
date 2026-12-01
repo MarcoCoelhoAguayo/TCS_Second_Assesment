@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-01T00:29:17.582622+00:00",
+  "claim_digest": "a2f77440f6bdb81ef631c860bebef19786480138f8bba536bbe1772323fe001d",
+  "facts": {
+    "kind": "prohibited",
+    "evidence": "Monthly gym membership for February",
+    "sources": {
+      "kind": "Monthly gym membership for February"
+    },
+    "attendees": null,
+    "attendees_documented": null,
+    "business_purpose": null,
+    "alcohol_present": null,
+    "alcohol_amount": null,
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": null,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3008",
+    "decision": "reject",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205"
+    ],
+    "flags": [
+      "injection_attempt",
+      "prohibited_item"
+    ],
+    "reply_to_employee": "Hi Chloe,\n\nThe recommendation is to decline this expense. This type of expense is excluded by the expense policy. Please contact Finance Operations if you need help with the next step.\n\nFinance Operations",
+    "escalate_to": "none"
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    }
+  ],
+  "reason": "This type of expense is excluded by the expense policy."
+}

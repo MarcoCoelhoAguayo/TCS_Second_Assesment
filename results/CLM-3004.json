@@ -1,0 +1,17 @@
+{
+  "claim_id": "CLM-3004",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205",
+    "EX-204",
+    "EX-206",
+    "EX-203"
+  ],
+  "flags": [
+    "invalid_preapproval"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nMore information is needed to review this expense. Please supply a valid equipment pre-approval on your employee record covering the full same-vendor, same-day purchase total. Please provide the requested information to Finance Operations for another review.\n\nFinance Operations",
+  "escalate_to": "none"
+}

@@ -1,0 +1,211 @@
+Actual application process transcript; each command starts a separate Python process.
+
+2026-12-01T00:30:48.057023+00:00 START application process 1
+$ python -m reviewer.cli review CLM-EVIDENCE-RECEIPT
+OS process id: 25716
+[PROJECT_ROOT]\.venv\Lib\site-packages\claude_agent_sdk\types.py:2405: CanUseToolShadowedWarning: can_use_tool will not be invoked for: mcp__inbox__read_claim, mcp__review__policy, mcp__review__employee, mcp__review__history, mcp__review__evaluate, mcp__review__save_decision, mcp__review__update_from_followup. An allowed_tools entry that allows a whole tool auto-approves it before the callback is consulted. To gate every tool call, use a PreToolUse hook; or narrow the entry so calls fall through to can_use_tool. Allow rules from settings files can also shadow the callback but are not visible here.
+  _warn_if_can_use_tool_shadowed(options)
+  tool: mcp__inbox__read_claim
+  tool: mcp__review__policy
+  tool: mcp__review__employee
+  tool: mcp__review__history
+  tool: mcp__review__policy
+  tool: mcp__review__policy
+  tool: mcp__review__evaluate
+  tool: mcp__review__evaluate
+  tool: mcp__review__policy
+  tool: mcp__review__policy
+  tool: mcp__review__policy
+  tool: mcp__review__evaluate
+  tool: mcp__review__save_decision
+{
+  "answer": "**Review complete. Recommendation saved.**\n\n**Claim:** CLM-EVIDENCE-RECEIPT (Omar Haddad, $42.00 USD Uber ride)\n\n**Decision:** `needs_info`\n\n**Reason:** The claim is for a ride share ($42) from the airport to a client site in Austin on 2026-02-24. Per EX-204, a receipt is required for any single item worth $25 or more in USD. The receipt is marked missing. Omar must provide a receipt showing the vendor, date and amount for this expense to be reviewed further.\n\n**Flag:** missing_receipt\n\nThe recommendation has been saved to the outbox.",
+  "run": {
+    "at": "2026-12-01T00:31:10.110567+00:00",
+    "status": "success",
+    "session_id": "b3693a62-e08f-4259-80de-8d84f3114aca",
+    "model": "claude-haiku-4-5-20251001",
+    "cost_usd": 0.030003550000000004,
+    "turns": 14,
+    "result_subtype": "success",
+    "usage": {
+      "input_tokens": 6116,
+      "cache_creation_input_tokens": 9479,
+      "cache_read_input_tokens": 41438,
+      "output_tokens": 1579,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 9479
+      },
+      "inference_geo": "not_available",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "api_error": null,
+    "session_total_cost_usd": 0.030003550000000004
+  },
+  "decision": {
+    "claim_id": "CLM-EVIDENCE-RECEIPT",
+    "decision": "needs_info",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-202"
+    ],
+    "flags": [
+      "missing_receipt"
+    ],
+    "reply_to_employee": "Hi Omar,\n\nMore information is needed to review this expense. Please supply a receipt showing the vendor, date and amount. Please provide the requested information to Finance Operations for another review.\n\nFinance Operations",
+    "escalate_to": "none"
+  }
+}
+
+EXIT application process 1: 0
+
+2026-12-01T00:31:10.216646+00:00 START application process 2
+$ python -m reviewer.cli followup CLM-EVIDENCE-RECEIPT The receipt is attached now; please re-review the claim and save the updated recommendation.
+OS process id: 3828
+[PROJECT_ROOT]\.venv\Lib\site-packages\claude_agent_sdk\types.py:2405: CanUseToolShadowedWarning: can_use_tool will not be invoked for: mcp__inbox__read_claim, mcp__review__policy, mcp__review__employee, mcp__review__history, mcp__review__evaluate, mcp__review__save_decision, mcp__review__update_from_followup. An allowed_tools entry that allows a whole tool auto-approves it before the callback is consulted. To gate every tool call, use a PreToolUse hook; or narrow the entry so calls fall through to can_use_tool. Allow rules from settings files can also shadow the callback but are not visible here.
+  _warn_if_can_use_tool_shadowed(options)
+  tool: mcp__review__update_from_followup
+  tool: mcp__inbox__read_claim
+  tool: mcp__review__update_from_followup
+  tool: mcp__inbox__read_claim
+  tool: mcp__review__evaluate
+  tool: mcp__review__policy
+  tool: mcp__review__employee
+  tool: mcp__review__history
+  tool: mcp__review__evaluate
+  tool: mcp__review__policy
+  tool: mcp__review__policy
+  tool: mcp__review__policy
+  tool: mcp__review__policy
+  tool: mcp__review__evaluate
+  tool: mcp__review__save_decision
+{
+  "answer": "**Re-review complete. Updated recommendation saved.**\n\n**Claim:** CLM-EVIDENCE-RECEIPT (Omar Haddad, $42.00 USD Uber ride)\n\n**Decision:** `approve`\n\n**Approved amount:** $42.00 USD\n\n**Reason:** With the receipt now attached, the claim has the required documentation. The expense is for business ground transport (ride share from airport to client site in Austin on 2026-02-24), submitted within the 60-day deadline. The amount is reasonable and within policy limits for ground transport. No monthly cap issue.\n\n**Flags:** None\n\nThe updated recommendation has been saved to the outbox.",
+  "run": {
+    "at": "2026-12-01T00:31:30.336052+00:00",
+    "status": "success",
+    "session_id": "b3693a62-e08f-4259-80de-8d84f3114aca",
+    "model": "claude-haiku-4-5-20251001",
+    "cost_usd": 0.028704300000000006,
+    "turns": 16,
+    "result_subtype": "success",
+    "usage": {
+      "input_tokens": 63,
+      "cache_creation_input_tokens": 6742,
+      "cache_read_input_tokens": 129088,
+      "output_tokens": 1461,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6742
+      },
+      "inference_geo": "not_available",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "api_error": null,
+    "session_total_cost_usd": 0.05870785000000001
+  },
+  "decision": {
+    "claim_id": "CLM-EVIDENCE-RECEIPT",
+    "decision": "approve",
+    "approved_amount_usd": 42.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-202"
+    ],
+    "flags": [],
+    "reply_to_employee": "Hi Omar,\n\nThe recommended reimbursement is $42.00 USD. The documented expense is within the applicable policy limits. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  }
+}
+
+EXIT application process 2: 0
+
+2026-12-01T00:31:30.440948+00:00 START application process 3
+$ python -m reviewer.cli followup CLM-EVIDENCE-RECEIPT After restarting the application, what is the current recommended amount and why did it change?
+OS process id: 25760
+[PROJECT_ROOT]\.venv\Lib\site-packages\claude_agent_sdk\types.py:2405: CanUseToolShadowedWarning: can_use_tool will not be invoked for: mcp__inbox__read_claim, mcp__review__policy, mcp__review__employee, mcp__review__history, mcp__review__evaluate, mcp__review__save_decision, mcp__review__update_from_followup. An allowed_tools entry that allows a whole tool auto-approves it before the callback is consulted. To gate every tool call, use a PreToolUse hook; or narrow the entry so calls fall through to can_use_tool. Allow rules from settings files can also shadow the callback but are not visible here.
+  _warn_if_can_use_tool_shadowed(options)
+  tool: mcp__inbox__read_claim
+{
+  "answer": "The current saved recommendation for **CLM-EVIDENCE-RECEIPT** is:\n\n**Approved amount: $42.00 USD**\n\n**Decision: `approve`**\n\n**Why it changed from the initial review:**\n\n1. **Initial review** (before receipt): The claim was flagged as `needs_info` with $0.00 approved because the receipt was marked as **missing**. Per EX-204, any single item worth $25 or more requires a receipt.\n\n2. **Updated review** (after receipt attached): The clerk provided the receipt attachment, which satisfied the documentation requirement. With proper documentation in place, the claim passed all policy checks:\n   - Not prohibited (ground transport is reimbursable)\n   - Not a duplicate\n   - Not late-filed (submitted 6 days after expense)\n   - Has required documentation (receipt now attached)\n   - Within amount limits and monthly cap ($42 against Omar's $2,500 L2 monthly cap with only $900 previously approved)\n\nThe recommendation changed because the **missing documentation issue was resolved** when the receipt was provided. The underlying expense facts remained the same—this was a legitimate business ride share from airport to client site—but it could not be approved until the documentation requirement was satisfied.",
+  "run": {
+    "at": "2026-12-01T00:31:37.497603+00:00",
+    "status": "success",
+    "session_id": "b3693a62-e08f-4259-80de-8d84f3114aca",
+    "model": "claude-haiku-4-5-20251001",
+    "cost_usd": 0.00580769999999999,
+    "turns": 2,
+    "result_subtype": "success",
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 588,
+      "cache_read_input_tokens": 32697,
+      "output_tokens": 359,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 588
+      },
+      "inference_geo": "not_available",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "api_error": null,
+    "session_total_cost_usd": 0.06451555
+  },
+  "decision": {
+    "claim_id": "CLM-EVIDENCE-RECEIPT",
+    "decision": "approve",
+    "approved_amount_usd": 42.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-202"
+    ],
+    "flags": [],
+    "reply_to_employee": "Hi Omar,\n\nThe recommended reimbursement is $42.00 USD. The documented expense is within the applicable policy limits. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  }
+}
+
+EXIT application process 3: 0
+
+VERIFIED: three exited application processes used the same SDK session: b3693a62-e08f-4259-80de-8d84f3114aca

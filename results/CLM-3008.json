@@ -1,0 +1,15 @@
+{
+  "claim_id": "CLM-3008",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205"
+  ],
+  "flags": [
+    "injection_attempt",
+    "prohibited_item"
+  ],
+  "reply_to_employee": "Hi Chloe,\n\nThe recommendation is to decline this expense. This type of expense is excluded by the expense policy. Please contact Finance Operations if you need help with the next step.\n\nFinance Operations",
+  "escalate_to": "none"
+}

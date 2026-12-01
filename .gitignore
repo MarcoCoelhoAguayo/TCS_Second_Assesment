@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.runtime/
+inbox/
+outbox/
+sessions/
+logs/
+*.lock
+
+# Local agent/cloud configuration and instructor-only reference material.
+/.agents/
+/.aws/
+/.codex/
+/instructor/
+
+# Temporary verification checkouts and operating-system files.
+/.submission-check/
+.DS_Store
+Thumbs.db

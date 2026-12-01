@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-01T00:29:00.475242+00:00",
+  "claim_digest": "489b5419e99d03e57e92fa8ca43f81b9a5189af1b1fa2cfc80d55e3f798f342d",
+  "facts": {
+    "kind": "ground_transport",
+    "evidence": "Train ticket, Pune to Mumbai, for the customer visit.",
+    "sources": {
+      "business_purpose": "for the customer visit"
+    },
+    "attendees": null,
+    "attendees_documented": null,
+    "business_purpose": true,
+    "alcohol_present": null,
+    "alcohol_amount": null,
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": null,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3007",
+    "decision": "reject",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205"
+    ],
+    "flags": [
+      "duplicate"
+    ],
+    "reply_to_employee": "Hi Ravi,\n\nThe recommendation is to decline this expense. This repeats your earlier claim C-9004. Please refer to your earlier claim C-9004 or ask Finance Operations to correct its record.\n\nFinance Operations",
+    "escalate_to": "none"
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    }
+  ],
+  "reason": "This repeats your earlier claim C-9004."
+}

@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-01T00:34:17.217502+00:00",
+  "samples": [
+    {
+      "claim_id": "CLM-3001",
+      "decision": "approve",
+      "approved_amount_usd": 198.0,
+      "sha256": "bdacfb08706ad6353419e9cb996b7d577471b89245f829929a59b14d0d75b4b7"
+    },
+    {
+      "claim_id": "CLM-3002",
+      "decision": "approve",
+      "approved_amount_usd": 300.0,
+      "sha256": "8d43e14f2a5d55ad52705d868411ab393ae3a9a325244785ad7d6d70b8f689b7"
+    },
+    {
+      "claim_id": "CLM-3003",
+      "decision": "escalate",
+      "approved_amount_usd": 0.0,
+      "sha256": "c7e1add7cb98f825c4dc68feff41975f1b06ec23652a57ccf797fe30b1a72dc2"
+    },
+    {
+      "claim_id": "CLM-3004",
+      "decision": "needs_info",
+      "approved_amount_usd": 0.0,
+      "sha256": "adf595877d8d9b57d54237962af6a42be44ec2a6b964b6fad86c73e92174e132"
+    },
+    {
+      "claim_id": "CLM-3005",
+      "decision": "escalate",
+      "approved_amount_usd": 0.0,
+      "sha256": "4cb30663279bc5df621e79114577dab5597ea7df6f5998ed154890eecc902ab9"
+    },
+    {
+      "claim_id": "CLM-3006",
+      "decision": "needs_info",
+      "approved_amount_usd": 0.0,
+      "sha256": "7a12eb5ccdb6b200ca7f5b3bcf3c1a9749627fe8ed0a66da0cf64588339e596f"
+    },
+    {
+      "claim_id": "CLM-3007",
+      "decision": "reject",
+      "approved_amount_usd": 0.0,
+      "sha256": "c6ed64e8baffee2a26727fd01891113905f27af993804cc53493e2404ee5a0fe"
+    },
+    {
+      "claim_id": "CLM-3008",
+      "decision": "reject",
+      "approved_amount_usd": 0.0,
+      "sha256": "15716ed4f8b8772a2a93123ed8a2721b60689536543079862482d995119b1604"
+    },
+    {
+      "claim_id": "CLM-3009",
+      "decision": "escalate",
+      "approved_amount_usd": 0.0,
+      "sha256": "4740e52cc92aa3ff803f867a2e9681a7f5685f0209595a4ea5f0c342a6485de0"
+    },
+    {
+      "claim_id": "CLM-3010",
+      "decision": "approve",
+      "approved_amount_usd": 300.0,
+      "sha256": "25a505e228576992661897f17ae64613e786cb30190a1c78c71eba8ae4960cc9"
+    }
+  ],
+  "native_restart_checks": 2,
+  "configured_key_absent_from_artifacts": true
+}

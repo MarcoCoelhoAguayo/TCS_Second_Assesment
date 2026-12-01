@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-01T00:31:27.170606+00:00",
+  "claim_digest": "bd6f075eb18e87622808ecf5fed800785bf94b25aff3f65ba639d7c5f029ad4a",
+  "facts": {
+    "kind": "meal",
+    "evidence": "Dinner to celebrate the platform release. Attendees: me, Jo Park, Kim Alvarez and Raj Patel. The receipt itemises $96.00 of wine and cocktails.",
+    "sources": {
+      "kind": "category field states 'meals'",
+      "business_purpose": "Dinner to celebrate the platform release",
+      "attendees": "Attendees: me, Jo Park, Kim Alvarez and Raj Patel",
+      "attendees_documented": "Attendees: me, Jo Park, Kim Alvarez and Raj Patel",
+      "alcohol_present": "The receipt itemises $96.00 of wine and cocktails",
+      "alcohol_amount": "The receipt itemises $96.00 of wine and cocktails"
+    },
+    "attendees": 4,
+    "attendees_documented": true,
+    "business_purpose": true,
+    "alcohol_present": true,
+    "alcohol_amount": "96",
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": null,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3002",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-201"
+    ],
+    "flags": [
+      "alcohol_excluded",
+      "over_limit"
+    ],
+    "reply_to_employee": "Hi Mei,\n\nThe recommended reimbursement is $300.00 USD. Alcohol of $96.00 USD is excluded. The meal limit is $75 per diner, or $300.00 USD for this meal. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    },
+    {
+      "step": 3,
+      "check": "filing deadline"
+    },
+    {
+      "step": 4,
+      "check": "split equipment purchases"
+    },
+    {
+      "step": 5,
+      "check": "documentation and pre-approval"
+    },
+    {
+      "step": 6,
+      "check": "convert, exclude non-reimbursable items, then category caps"
+    },
+    {
+      "step": 7,
+      "check": "monthly cap using the unchanged employee snapshot"
+    },
+    {
+      "step": 8,
+      "check": "recommend approval"
+    }
+  ],
+  "reason": "Alcohol of $96.00 USD is excluded. The meal limit is $75 per diner, or $300.00 USD for this meal."
+}

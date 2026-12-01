@@ -1,0 +1,10 @@
+{
+  "claim_id": "CLM-EVIDENCE-RECEIPT",
+  "session_ids": [
+    "b3693a62-e08f-4259-80de-8d84f3114aca",
+    "b3693a62-e08f-4259-80de-8d84f3114aca",
+    "b3693a62-e08f-4259-80de-8d84f3114aca"
+  ],
+  "same_session": true,
+  "application_processes": 3
+}

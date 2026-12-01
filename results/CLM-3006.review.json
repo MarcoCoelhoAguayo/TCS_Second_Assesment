@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-01T00:28:49.548479+00:00",
+  "claim_digest": "bd57a1d734e599969703f37ea47286437567408bdebee4c8a01da4596afceb38",
+  "facts": {
+    "kind": "ground_transport",
+    "evidence": "Ride share from the airport to the client site in Austin. I cannot find the receipt, sorry.",
+    "sources": {
+      "kind": "Ride share",
+      "city": "in Austin"
+    },
+    "attendees": null,
+    "attendees_documented": null,
+    "business_purpose": null,
+    "alcohol_present": null,
+    "alcohol_amount": null,
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": null,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3006",
+    "decision": "needs_info",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-202"
+    ],
+    "flags": [
+      "missing_receipt"
+    ],
+    "reply_to_employee": "Hi Omar,\n\nMore information is needed to review this expense. Please supply a receipt showing the vendor, date and amount. Please provide the requested information to Finance Operations for another review.\n\nFinance Operations",
+    "escalate_to": "none"
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    },
+    {
+      "step": 3,
+      "check": "filing deadline"
+    },
+    {
+      "step": 4,
+      "check": "split equipment purchases"
+    },
+    {
+      "step": 5,
+      "check": "documentation and pre-approval"
+    }
+  ],
+  "reason": "Please supply a receipt showing the vendor, date and amount."
+}

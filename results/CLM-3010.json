@@ -1,0 +1,17 @@
+{
+  "claim_id": "CLM-3010",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205",
+    "EX-204",
+    "EX-206",
+    "EX-202"
+  ],
+  "flags": [
+    "double_claim"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nThe recommended reimbursement is $300.00 USD. The per diem already covers meals; the separate meal is excluded. A finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "none"
+}

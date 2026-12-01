@@ -1,0 +1,200 @@
+Actual application process transcript; each command starts a separate Python process.
+
+2026-12-01T00:31:06.151610+00:00 START application process 1
+$ python -m reviewer.cli review CLM-3002
+OS process id: 22276
+[PROJECT_ROOT]\.venv\Lib\site-packages\claude_agent_sdk\types.py:2405: CanUseToolShadowedWarning: can_use_tool will not be invoked for: mcp__inbox__read_claim, mcp__review__policy, mcp__review__employee, mcp__review__history, mcp__review__evaluate, mcp__review__save_decision, mcp__review__update_from_followup. An allowed_tools entry that allows a whole tool auto-approves it before the callback is consulted. To gate every tool call, use a PreToolUse hook; or narrow the entry so calls fall through to can_use_tool. Allow rules from settings files can also shadow the callback but are not visible here.
+  _warn_if_can_use_tool_shadowed(options)
+  tool: mcp__inbox__read_claim
+  tool: mcp__review__policy
+  tool: mcp__review__employee
+  tool: mcp__review__history
+  tool: mcp__review__policy
+  tool: mcp__review__evaluate
+  tool: mcp__review__evaluate
+  tool: mcp__review__evaluate
+  tool: mcp__review__policy
+  tool: mcp__review__evaluate
+  tool: mcp__review__save_decision
+{
+  "answer": "**Review complete for CLM-3002.**\n\nThe claim from Mei Tan for $412.50 USD has been reviewed and the recommendation is to **approve $300.00 USD**:\n\n**Summary:**\n- **Claim type:** Business meal (team celebration dinner)\n- **Alcohol excluded:** $96.00 USD (alcohol is never reimbursable)\n- **Reimbursable meal cost:** $412.50 − $96.00 = $316.50 USD\n- **Meal limit:** 4 attendees × $75/person = $300.00 USD maximum\n- **Recommended amount:** $300.00 USD (the lower of the actual and the limit)\n\nThe decision has been saved to the outbox with flags noting that alcohol was excluded and the claim exceeded the per-diner limit. The employee will receive notification that a finance reviewer will make the final decision.",
+  "run": {
+    "at": "2026-12-01T00:31:29.977711+00:00",
+    "status": "success",
+    "session_id": "03a46acc-44f2-45f6-96ce-f2731d4bd91c",
+    "model": "claude-haiku-4-5-20251001",
+    "cost_usd": 0.03694504999999999,
+    "turns": 12,
+    "result_subtype": "success",
+    "usage": {
+      "input_tokens": 6141,
+      "cache_creation_input_tokens": 11237,
+      "cache_read_input_tokens": 61578,
+      "output_tokens": 2120,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 11237
+      },
+      "inference_geo": "not_available",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "api_error": null,
+    "session_total_cost_usd": 0.03694504999999999
+  },
+  "decision": {
+    "claim_id": "CLM-3002",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-201"
+    ],
+    "flags": [
+      "alcohol_excluded",
+      "over_limit"
+    ],
+    "reply_to_employee": "Hi Mei,\n\nThe recommended reimbursement is $300.00 USD. Alcohol of $96.00 USD is excluded. The meal limit is $75 per diner, or $300.00 USD for this meal. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  }
+}
+
+EXIT application process 1: 0
+
+2026-12-01T00:31:30.084188+00:00 START application process 2
+$ python -m reviewer.cli followup CLM-3002 Why was the amount reduced?
+OS process id: 26448
+[PROJECT_ROOT]\.venv\Lib\site-packages\claude_agent_sdk\types.py:2405: CanUseToolShadowedWarning: can_use_tool will not be invoked for: mcp__inbox__read_claim, mcp__review__policy, mcp__review__employee, mcp__review__history, mcp__review__evaluate, mcp__review__save_decision, mcp__review__update_from_followup. An allowed_tools entry that allows a whole tool auto-approves it before the callback is consulted. To gate every tool call, use a PreToolUse hook; or narrow the entry so calls fall through to can_use_tool. Allow rules from settings files can also shadow the callback but are not visible here.
+  _warn_if_can_use_tool_shadowed(options)
+{
+  "answer": "Based on the saved recommendation for CLM-3002, here's why the amount was reduced:\n\n**The claimed amount was $412.50 USD, but the recommended reimbursement is $300.00 USD for two reasons:**\n\n1. **Alcohol exclusion:** The receipt itemised $96.00 of wine and cocktails. Under policy EX-201, alcohol is never reimbursable, so this $96.00 was removed first.\n\n2. **Meal limit per person:** EX-201 sets a limit of $75 per person per meal. With 4 attendees (Mei plus three colleagues), the maximum reimbursable amount for this meal is 4 × $75 = $300.00 USD. Even after removing the alcohol, the remaining food cost ($316.50 USD) still exceeded this limit, so the reimbursement is capped at $300.00 USD.\n\nThe finance reviewer will make the final decision on whether to approve this recommended amount.",
+  "run": {
+    "at": "2026-12-01T00:31:34.964235+00:00",
+    "status": "success",
+    "session_id": "03a46acc-44f2-45f6-96ce-f2731d4bd91c",
+    "model": "claude-haiku-4-5-20251001",
+    "cost_usd": 0.002625450000000005,
+    "turns": 1,
+    "result_subtype": "success",
+    "usage": {
+      "input_tokens": 3,
+      "cache_creation_input_tokens": 295,
+      "cache_read_input_tokens": 11237,
+      "output_tokens": 226,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 295
+      },
+      "inference_geo": "not_available",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "api_error": null,
+    "session_total_cost_usd": 0.039570499999999995
+  },
+  "decision": {
+    "claim_id": "CLM-3002",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-201"
+    ],
+    "flags": [
+      "alcohol_excluded",
+      "over_limit"
+    ],
+    "reply_to_employee": "Hi Mei,\n\nThe recommended reimbursement is $300.00 USD. Alcohol of $96.00 USD is excluded. The meal limit is $75 per diner, or $300.00 USD for this meal. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  }
+}
+
+EXIT application process 2: 0
+
+2026-12-01T00:31:35.071840+00:00 START application process 3
+$ python -m reviewer.cli followup CLM-3002 After this application restart, what were the original amount, alcohol deduction, and final meal cap?
+OS process id: 3672
+[PROJECT_ROOT]\.venv\Lib\site-packages\claude_agent_sdk\types.py:2405: CanUseToolShadowedWarning: can_use_tool will not be invoked for: mcp__inbox__read_claim, mcp__review__policy, mcp__review__employee, mcp__review__history, mcp__review__evaluate, mcp__review__save_decision, mcp__review__update_from_followup. An allowed_tools entry that allows a whole tool auto-approves it before the callback is consulted. To gate every tool call, use a PreToolUse hook; or narrow the entry so calls fall through to can_use_tool. Allow rules from settings files can also shadow the callback but are not visible here.
+  _warn_if_can_use_tool_shadowed(options)
+{
+  "answer": "Based on the saved decision for CLM-3002:\n\n- **Original claimed amount:** $412.50 USD\n- **Alcohol deduction:** $96.00 USD (itemised wine and cocktails on the receipt)\n- **Final meal cap applied:** $300.00 USD (4 attendees × $75 per person limit)\n\nThese figures are shown in the saved recommendation in the outbox.",
+  "run": {
+    "at": "2026-12-01T00:31:38.385048+00:00",
+    "status": "success",
+    "session_id": "03a46acc-44f2-45f6-96ce-f2731d4bd91c",
+    "model": "claude-haiku-4-5-20251001",
+    "cost_usd": 0.00203495,
+    "turns": 1,
+    "result_subtype": "success",
+    "usage": {
+      "input_tokens": 3,
+      "cache_creation_input_tokens": 327,
+      "cache_read_input_tokens": 11532,
+      "output_tokens": 94,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 327
+      },
+      "inference_geo": "not_available",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "api_error": null,
+    "session_total_cost_usd": 0.041605449999999995
+  },
+  "decision": {
+    "claim_id": "CLM-3002",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-201"
+    ],
+    "flags": [
+      "alcohol_excluded",
+      "over_limit"
+    ],
+    "reply_to_employee": "Hi Mei,\n\nThe recommended reimbursement is $300.00 USD. Alcohol of $96.00 USD is excluded. The meal limit is $75 per diner, or $300.00 USD for this meal. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  }
+}
+
+EXIT application process 3: 0
+
+VERIFIED: three exited application processes used the same SDK session: 03a46acc-44f2-45f6-96ce-f2731d4bd91c

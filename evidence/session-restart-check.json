@@ -1,0 +1,10 @@
+{
+  "claim_id": "CLM-3002",
+  "session_ids": [
+    "03a46acc-44f2-45f6-96ce-f2731d4bd91c",
+    "03a46acc-44f2-45f6-96ce-f2731d4bd91c",
+    "03a46acc-44f2-45f6-96ce-f2731d4bd91c"
+  ],
+  "same_session": true,
+  "application_processes": 3
+}

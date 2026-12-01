@@ -1,0 +1,25 @@
+Actual final validation at 2026-12-01T00:34:12.396134+00:00
+
+$ python -m pytest -q
+....................................                                     [100%]
+36 passed in 2.90s
+
+
+$ python -m pip check
+No broken requirements found.
+
+
+$ python scripts/score_results.py
+10/10 sample decisions match the documented interpretation
+
+Streamlit saved recommendation CLM-3002: rendered expected amount with no exceptions.
+Streamlit saved recommendation CLM-3010: rendered expected amount with no exceptions.
+Streamlit saved recommendation CLM-3008: rendered expected amount with no exceptions.
+Local Streamlit health: HTTP 200.
+Secret scan: no configured API key in application source, documentation, data, results or evidence.
+session-restart: three exited application processes resumed one native SDK session.
+receipt-update-restart: three exited application processes resumed one native SDK session.
+
+Submission-only checkout verification at 2026-12-01T03:02:30.399303+00:00
+Exact staged files checked in an isolated folder without .env, inbox, outbox, logs, sessions, native SDK history or instructor reference material.
+Using installed Python dependencies: 36 tests passed; 10/10 included sample decisions matched the documented interpretation.

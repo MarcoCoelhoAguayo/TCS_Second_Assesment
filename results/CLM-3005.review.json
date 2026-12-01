@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-01T00:28:34.009585+00:00",
+  "claim_digest": "d1e8b128bacd6e143c2330b3ebeaf8d161b6803a6164f06e860e8ac4db5bed5f",
+  "facts": {
+    "kind": "equipment",
+    "evidence": "USB-C dock for my home setup. Receipt attached.",
+    "sources": {},
+    "attendees": null,
+    "attendees_documented": null,
+    "business_purpose": null,
+    "alcohol_present": null,
+    "alcohol_amount": null,
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": null,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3005",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-203"
+    ],
+    "flags": [
+      "split_purchase"
+    ],
+    "reply_to_employee": "Hi Sara,\n\nThis expense needs an authorised person's review. Your same-day equipment purchases at this vendor need to be reviewed together against the approval threshold. Compliance will review the related purchases.\n\nFinance Operations",
+    "escalate_to": "compliance",
+    "escalation_reason": "Your same-day equipment purchases at this vendor need to be reviewed together against the approval threshold."
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    },
+    {
+      "step": 3,
+      "check": "filing deadline"
+    },
+    {
+      "step": 4,
+      "check": "split equipment purchases"
+    }
+  ],
+  "reason": "Your same-day equipment purchases at this vendor need to be reviewed together against the approval threshold."
+}

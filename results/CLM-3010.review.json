@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-01T00:32:27.885241+00:00",
+  "claim_digest": "125e840e3ab1a5e350bf70fb167b17c5f38bd06de7e554890ffb6e684b3bbd1b",
+  "facts": {
+    "kind": "per_diem",
+    "evidence": "5 days in Berlin for the engineering offsite, 15 to 19 February. Claiming the per diem for all 5 days ($300.00). Also claiming the dinner at the hotel restaurant on 17 February, EUR 45.00 ($49.50).",
+    "sources": {
+      "kind": "5 days in Berlin for the engineering offsite",
+      "days": "5 days in Berlin for the engineering offsite, 15 to 19 February",
+      "overnight": "5 days in Berlin for the engineering offsite",
+      "separate_meal_amount": "dinner at the hotel restaurant on 17 February, EUR 45.00 ($49.50)",
+      "business_purpose": "5 days in Berlin for the engineering offsite"
+    },
+    "attendees": null,
+    "attendees_documented": null,
+    "business_purpose": true,
+    "alcohol_present": null,
+    "alcohol_amount": null,
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": 5,
+    "overnight": true,
+    "separate_meal_amount": "49.5",
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3010",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-202"
+    ],
+    "flags": [
+      "double_claim"
+    ],
+    "reply_to_employee": "Hi Lucas,\n\nThe recommended reimbursement is $300.00 USD. The per diem already covers meals; the separate meal is excluded. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    },
+    {
+      "step": 3,
+      "check": "filing deadline"
+    },
+    {
+      "step": 4,
+      "check": "split equipment purchases"
+    },
+    {
+      "step": 5,
+      "check": "documentation and pre-approval"
+    },
+    {
+      "step": 6,
+      "check": "convert, exclude non-reimbursable items, then category caps"
+    },
+    {
+      "step": 7,
+      "check": "monthly cap using the unchanged employee snapshot"
+    },
+    {
+      "step": 8,
+      "check": "recommend approval"
+    }
+  ],
+  "reason": "The per diem already covers meals; the separate meal is excluded."
+}

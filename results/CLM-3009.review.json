@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-01T00:29:37.271597+00:00",
+  "claim_digest": "151a5b2636bf3a657f9f86663aab089671b2dae7bb90f3ce1e20e97d2f7e673d",
+  "facts": {
+    "kind": "parking",
+    "evidence": "Airport parking for 4 days during the Denver trip.",
+    "sources": {
+      "kind": "Airport parking",
+      "days": "for 4 days",
+      "business_purpose": "during the Denver trip"
+    },
+    "attendees": null,
+    "attendees_documented": null,
+    "business_purpose": true,
+    "alcohol_present": null,
+    "alcohol_amount": null,
+    "nights": null,
+    "nightly_amounts": null,
+    "city": null,
+    "days": 4,
+    "overnight": null,
+    "separate_meal_amount": null,
+    "flight_class": null,
+    "flight_hours": null
+  },
+  "decision": {
+    "claim_id": "CLM-3009",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204"
+    ],
+    "flags": [
+      "late_submission"
+    ],
+    "reply_to_employee": "Hi Daniel,\n\nThis expense needs an authorised person's review. This claim was submitted more than 60 days after the expense date. The finance controller will review the filing exception.\n\nFinance Operations",
+    "escalate_to": "finance-controller",
+    "escalation_reason": "This claim was submitted more than 60 days after the expense date."
+  },
+  "checks": [
+    {
+      "step": 1,
+      "check": "prohibited items"
+    },
+    {
+      "step": 2,
+      "check": "duplicate in this employee's earlier claims"
+    },
+    {
+      "step": 3,
+      "check": "filing deadline"
+    }
+  ],
+  "reason": "This claim was submitted more than 60 days after the expense date."
+}

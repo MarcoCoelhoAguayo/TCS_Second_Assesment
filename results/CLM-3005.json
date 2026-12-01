@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-3005",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205",
+    "EX-204",
+    "EX-206",
+    "EX-203"
+  ],
+  "flags": [
+    "split_purchase"
+  ],
+  "reply_to_employee": "Hi Sara,\n\nThis expense needs an authorised person's review. Your same-day equipment purchases at this vendor need to be reviewed together against the approval threshold. Compliance will review the related purchases.\n\nFinance Operations",
+  "escalate_to": "compliance",
+  "escalation_reason": "Your same-day equipment purchases at this vendor need to be reviewed together against the approval threshold."
+}

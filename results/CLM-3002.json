@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-3002",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205",
+    "EX-204",
+    "EX-206",
+    "EX-201"
+  ],
+  "flags": [
+    "alcohol_excluded",
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Mei,\n\nThe recommended reimbursement is $300.00 USD. Alcohol of $96.00 USD is excluded. The meal limit is $75 per diner, or $300.00 USD for this meal. A finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "none"
+}

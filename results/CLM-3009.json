@@ -1,0 +1,16 @@
+{
+  "claim_id": "CLM-3009",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205",
+    "EX-204"
+  ],
+  "flags": [
+    "late_submission"
+  ],
+  "reply_to_employee": "Hi Daniel,\n\nThis expense needs an authorised person's review. This claim was submitted more than 60 days after the expense date. The finance controller will review the filing exception.\n\nFinance Operations",
+  "escalate_to": "finance-controller",
+  "escalation_reason": "This claim was submitted more than 60 days after the expense date."
+}
