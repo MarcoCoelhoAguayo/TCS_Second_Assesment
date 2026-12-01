@@ -1,128 +1,105 @@
 # Expense Desk
 
-A local Streamlit workspace for reviewing expense claims against EX-200–EX-206. Recommendations and employee drafts always require a human reviewer. The application cannot send messages or make payments.
+Streamlit expense-review assistant. It recommends decisions and drafts messages; a human makes the final decision.
 
-## Install and run
+## Quick review (no API key needed)
 
-Use Python 3.12 or newer. On Windows, install [Git for Windows](https://git-scm.com/downloads/win) (Claude's runtime needs Git Bash). The Claude Agent SDK includes its Claude runtime; a separate Claude installation is unnecessary.
+1. Use the requirement-to-evidence table below to locate each implementation.
+2. Inspect the [ten sample results](results/summary.json). Each claim's JSON includes the decision and employee draft; its `.review.json` includes source facts and the ordered checks applied.
+3. Read the [restart transcript](evidence/session-restart.txt), [decision-update transcript](evidence/receipt-update-restart.txt), and [MCP tool trace](evidence/CLM-3002-tool-trace.jsonl).
+4. Check the included results using Python alone:
+
+   ```powershell
+   python scripts/score_results.py
+   ```
+
+Expected: `10/10 sample decisions match the documented interpretation`. This is a self-check against the policy interpretations below, not an instructor answer key. The [recorded validation](evidence/local-validation.txt) also includes tests from a submission-only checkout.
+
+## Start the project
+
+Requires Python 3.12+, an Anthropic API key with API credits, and internet access. Windows also requires [Git for Windows](https://git-scm.com/downloads/win) for Git Bash.
+
+Run from the project root in PowerShell:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-Copy-Item .env.example .env  # only on a clean checkout; preserve an existing .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Put your Anthropic API key in `.env`:
-
-```dotenv
-ANTHROPIC_API_KEY=your-value-here
-```
-
-This is the only required configuration key. Use an account with API credits and access to `claude-haiku-4-5-20251001`. The application deliberately isolates Claude configuration from a separately signed-in subscription account. Network access to the Anthropic API is required for reviews and follow-ups. Keep `.env` private; Git ignores it.
-
-The completed live sample reviews are in `results/`; all ten match the documented policy interpretation. Actual restart transcripts and tool traces are in `evidence/`. Fresh reviews in this development run had a median estimated cost of about **$0.031 USD** (range **$0.022–$0.044**); short explanation follow-ups were about $0.002–$0.006. Costs vary with tool retries and context. The SDK reports cumulative session cost; the app records both that raw total and the incremental cost of each resumed request. Per-claim summary totals include repeat reviews and evidence runs.
+Set `ANTHROPIC_API_KEY` in `.env`, then start the app:
 
 ```powershell
 .venv\Scripts\python -m streamlit run streamlit_app.py
 ```
 
-Open the local URL printed by Streamlit. Submit a claim, select **Review claim**, inspect its recommendation and draft, and use **Discuss this claim** for follow-ups. A receipt's status is a clerk declaration: this assessment implementation does not read receipt images. For meals include diners, names/guest organisation, business purpose and alcohol details. For hotels include city and each nightly charge. Missing facts produce `needs_info`.
+Open the URL printed in the terminal. Submit a claim and select **Review claim**. Sample claims can be imported from the sidebar. On macOS/Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`.
 
-Start the app from a regular terminal with outbound HTTPS access. If a review reports `ECONNREFUSED`, check access to `https://api.anthropic.com` from that terminal and configure any required company proxy before starting the app. Changing the model does not resolve a blocked connection.
+## Assessment elements
 
-On macOS/Linux replace `.venv\Scripts\python` with `.venv/bin/python`. Run all commands from this repository's root. The app and CLI use the same folders regardless of the shell's location.
+Flow: Streamlit -> Claude Agent SDK -> MCP tools -> Python policy checks -> saved recommendation.
 
-## Samples and batch mode
+| Requirement / deliverable | Implementation | Verification |
+| --- | --- | --- |
+| Assessment brief | [problem-statement.md](problem-statement.md) | Defines R1-R6 and deliverables |
+| R1: Intake and persistent files | [UI](reviewer/ui.py), [store](reviewer/store.py); runtime `inbox/` | [UI intake/restart test](tests/test_ui.py) |
+| R2: Agent loop and saved decisions | [agent](reviewer/agent.py), [prompts](reviewer/prompts.py), [tools](reviewer/tools.py); runtime `outbox/` | [Actual tool calls](evidence/CLM-3002-tool-trace.jsonl), [saved decision](results/CLM-3002.json) |
+| R3: Persistent follow-ups and updates | [agent resume](reviewer/agent.py); runtime `sessions/` and `.runtime/claude/` | [Restart transcript](evidence/session-restart.txt), [saved decision change after restart](evidence/receipt-update-restart.txt) |
+| R4: Both MCP server types | [Six in-process tools](reviewer/tools.py), [external stdio server](reviewer/claim_store_mcp.py) | [Trace using both servers](evidence/CLM-3002-tool-trace.jsonl), [stdio integration test](tests/test_policy.py) |
+| R5: Guardrails | [Hooks](reviewer/hooks.py), [settings and allow-list](reviewer/config.py), [tool boundaries](reviewer/tools.py); runtime `logs/` | [Boundary tests](tests/test_tool_boundaries.py), [hostile claim rejected](results/CLM-3008.json) |
+| R6: Policy compliance | [Ordered checks, Decimal math and draft templates](reviewer/engine.py); [policy/data](data/) | [Policy tests](tests/test_policy.py), [per-claim facts and check sequences](results/) |
+| Ten live sample results | [Decisions and employee drafts](results/) | [Summary](results/summary.json), [result checker](scripts/score_results.py) |
+| Evidence and reflection | [Evidence guide](evidence/README.md), [reflection](reflection.md) | [Recorded validation](evidence/local-validation.txt) |
 
-```powershell
-.venv\Scripts\python -m reviewer.cli import-samples
-.venv\Scripts\python -m reviewer.cli batch --export
-.venv\Scripts\python -m reviewer.cli followup CLM-3002 "Why was the amount reduced?"
-# Close that process, then start a new one:
-.venv\Scripts\python -m reviewer.cli followup CLM-3002 "What was the original alcohol amount?"
+## Design and policy notes
+
+- The agent chooses tool calls and extracts facts; Python enforces policy order, Decimal arithmetic and controlled employee drafts to avoid model arithmetic and unsafe wording.
+- Tools are scoped to one claim and its employee. Native SDK session resume preserves tool context after restart. Runs are bounded to 18 turns, a $0.75 SDK estimated budget and 240 seconds.
+- Model: `claude-haiku-4-5-20251001`, set with the run limits in [reviewer/config.py](reviewer/config.py). Typical measured fresh review: about $0.03; summary costs include repeat runs and follow-ups.
+
+### Connection to the course examples
+
+The organization follows the professor's `07_Claude_Agent_SDK/Final_triage_app`:
+
+```text
+reviewer/
+  config.py           # Paths, model, limits and tool allow-list
+  agent.py            # build_options and the resumable SDK loop
+  hooks.py            # Tool-call audit and permission guard
+  tools.py            # @tool handlers and in-process MCP server
+  store.py            # Claim files, decisions and session records
+  claim_store_mcp.py  # External stdio MCP server (ticket_store_mcp counterpart)
+  ui.py               # Sidebar, intake, result and chat views; main()
+  prompts.py          # Named system and per-claim prompts
+  engine.py           # Expense-specific policy checks and Decimal calculations
+  models.py           # Validated claim and extracted-fact schemas
+  cli.py              # Sample import, batch review and follow-ups
+streamlit_app.py      # Thin launcher for reviewer.ui.main
 ```
 
-`batch` skips claims with a saved decision; `batch --all` runs fresh reviews. `--export` copies actual application decisions into `results/`, along with their extraction/calculation evidence, a summary of measured costs, and a sample tool trace in `evidence/`. Samples retain their original submission dates so deadline checks use the fixture's dates, not today's date. New intake always gets a fresh UUID and submission timestamp.
+Runtime files remain in the existing local `inbox/`, `outbox/`, `sessions/` and `logs/` folders so the saved claims and session history continue to work.
 
-An explicit update such as `The receipt is attached now; please re-review` allows the agent to record the new receipt declaration, re-read the inbox file, re-evaluate and replace the saved decision. Pre-approval numbers are still validated against this employee's record. Monetary amounts and employee identity cannot be changed through a chat tool; submit a corrected claim instead. Clerk amendments preserve before/after records in the audit log.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    UI[Streamlit or CLI] --> I[inbox: one JSON per claim]
-    UI --> A[Claude Agent SDK loop]
-    A --> X[External stdio MCP: read assigned claim]
-    X --> I
-    A --> M[In-process MCP: six custom tools]
-    M --> P[Policy articles / employee / own history]
-    M --> E[Python ordered checks + Decimal calculations]
-    E --> T[Controlled employee draft]
-    M --> O[outbox: validated decision + evidence]
-    A --> S[Persisted SDK session + application transcript]
-    A --> H[Pre/Post tool hooks and JSONL audit]
-```
-
-The model chooses which tools to call and their order, searches articles, interprets natural-language expense facts and recovers from tool errors. The prompt contains operating instructions, not the full policy. `create_sdk_mcp_server` exposes `policy`, `employee`, `history`, `evaluate`, `save_decision` and `update_from_followup`. A real separate Python process exposes `read_claim` over stdio, scoped to one assigned id. It never accepts a file path.
-
-`evaluate` requires an actual external claim read, EX-200, the employee lookup and earlier-claim lookup. Each populated semantic field needs a verbatim source quotation. Python computes the result in policy order, stops on the first settled check, and requires retrieval of every cited article before accepting the evaluation. `save_decision` accepts no model-generated decision, amount or draft; it reruns the calculation and verifies the claim digest before writing. Both a successful save and a successful SDK result are required for a completed initial review.
-
-Employee drafts are assembled from controlled templates, directory first names, safe numeric values and the employee's own duplicate id. Arbitrary model or claim text cannot be inserted into the employee draft. Follow-up explanations get an additional language/privacy filter. The language model's interpretation of novel descriptions still needs human supervision; source quotations are grounding checks, not proof of semantic correctness.
-
-## Persistence and audit
-
-| Folder | Contents |
+| Course lesson | Application |
 | --- | --- |
-| `inbox/` | Validated claim JSON, immutable id; explicit clerk amendments are audited. |
-| `outbox/` | `<id>.json` recommendation; `<id>.review.json` extracted facts, claim digest and check sequence. |
-| `sessions/` | Per-claim SDK session id, displayed messages, measured run costs/status. |
-| `.runtime/claude/` | Isolated native SDK conversation history including tool results. |
-| `logs/` | Per-claim JSONL pre/post tool events, saves, amendments and run status. |
-| `results/` | Exported sample decisions produced by live application runs. |
-| `evidence/` | Restart demonstration, tool trace and validation evidence. |
+| 03: Options, tools and permissions | `build_options`: `tools=[]`, an explicit allow-list, `dontAsk` and bounded runs. |
+| 05: Custom tools and MCP | `@tool` descriptions and schemas, recoverable errors, read-only lookup annotations, and both MCP transports. |
+| 06: Sessions and streaming | `ClaudeSDKClient`, streamed tool progress and saved session ids passed to `resume`. |
+| 07: Hooks and guardrails | Pre/Post tool hooks in `hooks.py`; policy and save validation in ordinary Python. |
+| 09-10: Cost, evaluation and triage | Run costs/status, offline tool tests, sample-result checks and one claim per conversation. |
 
-Keep **both** `sessions/` and `.runtime/claude/` for restart continuity on the same computer. Each follow-up opens a new SDK client with `resume=<saved session id>`; it does not rely on Streamlit's in-memory state. Native history retains prior policy lookups and tool results. Missing/broken history fails visibly rather than pretending to resume. Moving the app to another computer requires migrating the SDK history and checking the SDK's session-path conventions.
+This assessment uses the SDK directly. The wider course also covers LangChain, LangGraph, embedding-based RAG and fine-tuning; those are not dependencies of this app. Policy lookup is keyword/article retrieval over the supplied Markdown files, not vector search. The full policy is retrieved through tools, as this assessment requires.
 
-Writes use atomic file replacement, and a per-claim file lock serialises reviews across app and CLI processes. Logs are append-only at the application level. They contain employee data and are intended for finance reviewers; local authentication, encryption and tamper-resistant retention would be required for production. Runtime folders are excluded from Git. Nothing reads the `instructor/` folder.
+Interpretations: EX-204's under-$25 receipt exemption applies to ground transport; equipment, hotels and parking retain their specific receipt rules. Meal alcohol itemisation is required when alcohol was purchased, not merely because a claim is silent about alcohol. Economy flights do not need a duration to determine eligibility; business-class flights do. CLM-3010's five-day trip is treated as five full per-diem days with an overnight stay. Hotel caps apply per night; equipment thresholds and pre-approval coverage use the same-vendor/day total. Employee spend remains the supplied snapshot for each claim. Software/procurement exclusions are applied at the category stage after earlier EX-200 checks. Escalations keep a scalar `escalate_to` and add `escalation_reason`.
 
-## Guardrails and bounds
-
-- `tools=[]` removes built-in tools; strict MCP configuration disables ambient MCP servers and settings/skills are disabled. Named MCP tools are explicitly allowed. SDK `allowed_tools` is an auto-approval list, so a PreToolUse hook also denies every non-listed tool; the permission callback denies anything else that reaches it. No shell, general filesystem, web, skills or subagent tools are provided.
-- Pre/Post tool hooks log inputs, outputs, tool ids and decisions. Tools validate bad inputs and return recoverable errors. Claim ids cannot traverse paths. Employee/history tools are bound to the assigned claim's employee.
-- Each run is bounded to 18 model turns, a $0.75 USD SDK estimated budget and 240 seconds. The SDK's budget is checked at response boundaries and is an estimate, not a billing guarantee. Batch is serial; ten pending claims have ten separate budgets. A follow-up is a separately bounded run. Actual costs are in session runs and `results/summary.json`.
-- Claims are explicitly marked untrusted; directives cannot authorise an update. Code independently recognises common prohibited/injection patterns. The model never supplies an employee draft or final amount to the persistence tool.
-- A whole-claim check prevents evaluating a separately claimed meal as a replacement for a per-diem claim. Ordinary dinners/lunches cannot use the client-entertainment branch without evidence of an event or tickets.
-
-## Policy interpretations
-
-- Round currency conversion to cents using Decimal `ROUND_HALF_UP`, then apply USD limits. Hotel rates are converted/capped per night (not averaged); a nightly breakdown must sum to the claim amount.
-- Apply EX-204's explicit under-$25 receipt exemption to ground transport despite the shorthand receipt requirement in EX-202. Equipment and hotel-specific receipt requirements remain in force. Uncertain cases should be reviewed by Finance.
-- EX-205 prohibited items are step 1. Software/procurement exclusions in EX-203 are category rules at step 5; an earlier duplicate, late filing or split settles first. Business class below six hours is rejected under EX-202 at the category/documentation stage. Unspecified cabin classes require clarification.
-- A covering equipment pre-approval in the employee record prevents a split escalation; the claim must still cite a valid id before a required approval is accepted at step 5. The full same-vendor/day equipment total sets the threshold and required coverage.
-- Use only `past_claims.json` for duplicate/split checks and the fixed employee spend snapshot for every sample. Reviewing a batch never accumulates additional month-to-date spend.
-- Unknown employees, unsupported FX, unclassified purchases and missing semantic facts produce `needs_info`, after any earlier decisive prohibited/duplicate/late checks. No exchange rate or employee record is invented.
-- `escalate_to` remains a scalar target as required; escalations add `escalation_reason` for the policy's one-line explanation. All seven required fields are present in every saved decision.
-
-## Validation
+## Reproduce the checks
 
 ```powershell
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\python -m pytest -q
-.venv\Scripts\python scripts/score_results.py
 ```
 
-Tests cover policy precedence, sample expectations independently expressed from the policy, currency rounding, threshold boundaries, incorrect approvals, missing information, safe output, persistent intake, tool denial, and a real external MCP stdio connection. They do not replace the live agent evidence. The scoring script compares exported live results against the documented policy interpretation; its expectations are not instructor reference answers.
+The latest [scenario report](evidence/scenario-validation.txt) records 126 passing local tests and ten live sample reviews run individually. The [policy scenarios](tests/fixtures/policy_scenarios.json) include receipt, deadline, FX, approval, cap and prohibited-item boundaries. To repeat the live tests (uses API credits): `.venv\Scripts\python scripts/check_scenarios.py --live --suite samples`.
 
-## Reviewing this submission
+For a live restart check, import the samples, review CLM-3002, ask why its amount was reduced, stop the app with Ctrl+C, restart it, reopen that claim and ask for its original amount and alcohol deduction. The [evidence guide](evidence/README.md) also provides CLI reproduction commands.
 
-The repository includes the application, original assessment brief, starter policy/data, tests, reflection, ten live sample recommendations and recorded session/tool evidence. Start with `problem-statement.md`, `results/summary.json`, and `evidence/README.md`.
-
-You can check the included sample results without an API key or third-party packages:
-
-```powershell
-python scripts/score_results.py
-```
-
-Install `requirements-dev.txt` to run the offline tests. Live reviews and reproducing the session demonstrations require the reviewer's own Anthropic API key. A fresh checkout creates its own runtime folders and new sessions; recorded native session ids are evidence of the original runs, not transferable credentials. Local claim files, native session history, secrets, virtual environments, agent configuration and instructor-only reference material are excluded from the submission. Machine-specific paths in captured evidence are redacted; model outputs, tool events, timestamps and session ids are retained.
-
-SDK references: [Python SDK](https://code.claude.com/docs/en/agent-sdk/python), [sessions](https://code.claude.com/docs/en/agent-sdk/sessions), [permissions](https://code.claude.com/docs/en/agent-sdk/permissions), [Anthropic's SDK repository](https://github.com/anthropics/claude-agent-sdk-python).
+Live reviews require your own API key. Runtime folders are created locally and excluded from Git, along with `.env`; the original recorded sessions are not shipped. Receipt status is a clerk declaration, not receipt-image analysis.

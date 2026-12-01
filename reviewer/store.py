@@ -1,3 +1,9 @@
+"""Plain-file storage: claims in, decisions out, and sessions remembered.
+
+No model calls belong here. Atomic writes and claim-id validation are ordinary
+Python checks, so intake and persistence can be tested without an API key.
+"""
+import hashlib
 import json
 import os
 import re
@@ -7,13 +13,17 @@ from pathlib import Path
 
 from filelock import FileLock
 
+from reviewer.config import ROOT
 from reviewer.models import Claim
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def now():
     return datetime.now(timezone.utc).isoformat()
+
+
+def digest(claim: Claim) -> str:
+    """Identify the exact claim version used for a saved recommendation."""
+    return hashlib.sha256(claim.model_dump_json().encode()).hexdigest()
 
 
 def claim_path(root: Path, folder: str, claim_id: str, suffix=".json") -> Path:

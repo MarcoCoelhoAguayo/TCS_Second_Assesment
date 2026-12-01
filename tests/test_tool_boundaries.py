@@ -5,7 +5,8 @@ import shutil
 import pytest
 
 from reviewer.models import Claim
-from reviewer.storage import ROOT, claim_path, intake, load_claim, read_json
+from reviewer.hooks import build_hooks
+from reviewer.store import ROOT, claim_path, intake, load_claim, read_json
 from reviewer.tools import ReviewTools
 
 
@@ -88,5 +89,6 @@ def test_save_requires_re_evaluation_after_disk_change(configured):
 def test_external_read_hook_unwraps_real_mcp_content(configured):
     root, ctx = configured
     response = {"content": [{"type": "text", "text": json.dumps({"ok": True, "claim": {"id": ctx.claim_id}})}]}
-    asyncio.run(ctx.post_hook({"tool_name": "mcp__inbox__read_claim", "tool_input": {"claim_id": ctx.claim_id}, "tool_response": response}, "id", {}))
+    after_tool = build_hooks(ctx)["PostToolUse"][0].hooks[0]
+    asyncio.run(after_tool({"tool_name": "mcp__inbox__read_claim", "tool_input": {"claim_id": ctx.claim_id}, "tool_response": response}, "id", {}))
     assert ctx.claim_read

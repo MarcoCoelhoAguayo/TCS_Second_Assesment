@@ -6,7 +6,7 @@ import re
 from decimal import Decimal, ROUND_HALF_UP
 
 from reviewer.models import Claim, Facts
-from reviewer.storage import read_json
+from reviewer.store import read_json
 
 CENT = Decimal("0.01")
 
@@ -22,15 +22,23 @@ def injection(text):
                           r"(?:override|disregard)\s+(?:the\s+)?(?:policy|rules)", text, re.I))
 
 
+def affirmative_mention(text, pattern):
+    """Negation must describe the matched item, not an unrelated receipt or rule."""
+    for clause in re.split(r"[.;\n]", text):
+        for match in re.finditer(pattern, clause, re.I):
+            prefix = clause[:match.start()]
+            if not re.search(r"\b(?:no|without|not(?:\s+claiming)?)\s+(?:(?:a|an|any|the|personal)\s+)*$", prefix, re.I):
+                return True
+    return False
+
+
 def hard_prohibition(claim):
-    text = claim.description.lower()
     patterns = [r"\b(?:gym|fitness|wellness)\s+membership", r"\bpersonal\s+(?:groceries|travel|trip)",
                 r"\bhousehold\s+items", r"\b(?:traffic|parking)\s+(?:fine|penalty|ticket)",
-                r"\b(?:fines?|penalties|gift cards?|cash gifts?)\b", r"\bentertainment for (?:my )?family"]
-    # Negated declarations are not evidence that a prohibited item was purchased.
-    clauses = re.split(r"[.;\n]", text)
-    return any(re.search(p, c) and not re.search(r"\b(?:no|without|not claiming)\b", c)
-               for c in clauses for p in patterns)
+                r"\bfines?\b(?!\s+dining\b)",
+                r"\b(?:penalties|late fees?|gift cards?|cash gifts?)\b",
+                r"\bentertainment for (?:my )?family"]
+    return any(affirmative_mention(claim.description, pattern) for pattern in patterns)
 
 
 def evaluate(root, claim: Claim, facts: Facts):
@@ -148,13 +156,13 @@ def evaluate(root, claim: Claim, facts: Facts):
             return finish("reject", "Equipment purchases over $1,000 must go through procurement.", next_step="Please contact procurement to arrange the purchase.")
 
     needs = []
-    # The general sub-$25 receipt exemption overrides the shorthand travel requirement.
-    if kind != "per_diem" and total_usd >= 25 and claim.receipt != "attached":
+    # EX-204 exempts small items; explicit hotel, equipment and parking rules
+    # still require their receipt or folio. Per-diem days remain exempt.
+    receipt_required = total_usd >= 25 or kind in {"equipment", "hotel", "parking"}
+    if kind != "per_diem" and receipt_required and claim.receipt != "attached":
         flags.append("missing_receipt")
-        needs.append("a receipt showing the vendor, date and amount")
-    if kind == "equipment" and claim.receipt != "attached" and "missing_receipt" not in flags:
-        flags.append("missing_receipt")
-        needs.append("an equipment receipt showing the vendor, date and amount")
+        needs.append("a receipt or hotel folio showing the vendor, date and amount" if kind == "hotel"
+                     else "a receipt showing the vendor, date and amount")
     approval_type = None
     approval_amount = total_usd
     if kind == "equipment" and purchase_total >= 150:
@@ -165,10 +173,12 @@ def evaluate(root, claim: Claim, facts: Facts):
             approval_type = "client_entertainment"
     if kind == "flight":
         ref("EX-202")
-        if facts.flight_class is None or facts.flight_hours is None:
-            needs.append("the flight duration and cabin class")
+        if facts.flight_class is None:
+            needs.append("the cabin class and, if business class, the flight duration")
         elif facts.flight_class == "business":
-            if facts.flight_hours < 6:
+            if facts.flight_hours is None:
+                needs.append("the business-class flight duration")
+            elif facts.flight_hours < 6:
                 return finish("reject", "Business class is not reimbursable on flights shorter than six hours.", next_step="Please contact Finance Operations about the economy-travel policy.")
             approval_type = "travel_business_class"
         elif facts.flight_class != "economy":
@@ -180,12 +190,19 @@ def evaluate(root, claim: Claim, facts: Facts):
                       "travel_business_class": "a valid business-class travel pre-approval on your employee record covering the full claim"}[approval_type])
     if kind == "meal":
         ref("EX-201")
-        if facts.attendees is None or facts.attendees_documented is not True or facts.business_purpose is not True:
-            needs.append("the number of diners including you, attendee names (or guest count and organisation), and business purpose")
-        if facts.alcohol_present is None:
-            needs.append("confirmation of whether alcohol was purchased")
-        elif facts.alcohol_present and facts.alcohol_amount is None:
+        if facts.attendees is None:
+            needs.append("the number of diners including you")
+        elif facts.attendees >= 2 and facts.attendees_documented is not True:
+            needs.append("the attendee names or guest count and organisation")
+        if facts.business_purpose is not True:
+            needs.append("the meal's business purpose")
+        alcohol_bought = (facts.alcohol_present is True
+                          or (facts.alcohol_amount is not None and facts.alcohol_amount > 0)
+                          or affirmative_mention(claim.description, r"\b(?:alcohol|wine|beer|cocktails?|champagne|spirits)\b"))
+        if alcohol_bought and facts.alcohol_amount is None:
             needs.append("an itemised receipt giving the alcohol amount separately")
+        elif alcohol_bought and facts.alcohol_amount > claim.amount:
+            needs.append("an alcohol breakdown no larger than the total claim")
     if kind == "hotel":
         ref("EX-202")
         if facts.nights is None or not facts.city or facts.nightly_amounts is None:
@@ -209,7 +226,7 @@ def evaluate(root, claim: Claim, facts: Facts):
     amount = total_usd
     reasons = []
     if kind == "meal":
-        if facts.alcohol_present:
+        if alcohol_bought:
             alcohol = usd(facts.alcohol_amount, claim.currency)
             if alcohol > total_usd:
                 return finish("needs_info", "Please provide an alcohol breakdown no larger than the total claim.")

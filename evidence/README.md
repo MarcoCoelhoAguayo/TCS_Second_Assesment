@@ -2,6 +2,21 @@
 
 `local-validation.txt` records real local test and Streamlit render checks. These validate code and MCP boundaries without submitting employee information to an external API.
 
+For review without running the application:
+
+| Evidence | What to look for |
+| --- | --- |
+| [Session restart transcript](session-restart.txt) | Three exited application processes; the same SDK session id; retained claim amounts in both follow-ups. |
+| [Decision-update transcript](receipt-update-restart.txt) | A copied taxi claim changes from `needs_info` to a saved $42 recommendation, then retains that result after restart. |
+| [MCP tool trace](CLM-3002-tool-trace.jsonl) | `mcp__inbox__read_claim`, in-process `mcp__review__*` calls, hook events and a saved decision. |
+| [Per-diem development trace](CLM-3010-tool-trace.jsonl) | Initial partial-claim mistake followed by the corrected whole-claim review; final result is [CLM-3010](../results/CLM-3010.json). |
+| [Validation record](local-validation.txt) | 36 tests and ten sample-result checks passing, including a submission-only checkout. |
+| [Course-style refactor validation](course-alignment-validation.txt) | 40 tests and ten sample checks passing from a submission-only copy after matching the professor's application structure. |
+| [Refactored agent live check](course-alignment-live-check.json) | Both MCP servers used; the dinner recommendation is $300; a fresh SDK client resumes the same session and recalls the original amount and alcohol deduction. |
+| [Full scenario report](scenario-validation.txt) | Ten individual live sample reviews plus 126 passing local tests, including 67 additional policy scenarios and 19 invalid-intake cases. |
+| [Individual live results](scenarios-samples-live.json) | Each sample's expected and actual decision, flags, check sequence, extracted facts, session id, cost and runtime. |
+| [Individual tool traces](scenario-traces/) | A separate JSONL audit trace for every live sample review. |
+
 To capture actual native session resume evidence after enabling live reviews:
 
 ```powershell

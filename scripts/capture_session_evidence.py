@@ -14,8 +14,8 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from reviewer.agent import api_key  # noqa: E402
-from reviewer.storage import claim_path, intake, read_json, session, write_json  # noqa: E402
+from reviewer.config import api_key  # noqa: E402
+from reviewer.store import claim_path, intake, read_json, session, write_json  # noqa: E402
 
 
 def main():

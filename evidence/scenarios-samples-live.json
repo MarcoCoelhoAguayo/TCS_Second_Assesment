@@ -1,0 +1,1103 @@
+{
+  "at": "2026-12-01T23:19:04.258315+00:00",
+  "model": "claude-haiku-4-5-20251001",
+  "suite": "samples",
+  "mode": "live",
+  "scenarios": [
+    {
+      "name": "CLM-3001",
+      "expected": {
+        "decision": "approve",
+        "approved_amount_usd": 198,
+        "escalate_to": "none",
+        "flags": []
+      },
+      "decision": {
+        "claim_id": "CLM-3001",
+        "decision": "approve",
+        "approved_amount_usd": 198.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205",
+          "EX-204",
+          "EX-206",
+          "EX-201"
+        ],
+        "flags": [],
+        "reply_to_employee": "Hi Daniel,\n\nThe recommended reimbursement is $198.00 USD. The documented expense is within the applicable policy limits. A finance reviewer will make the final decision.\n\nFinance Operations",
+        "escalate_to": "none"
+      },
+      "run": {
+        "at": "2026-12-01T23:19:23.449433+00:00",
+        "status": "success",
+        "session_id": "89b8bb0f-d9a6-413b-8dcb-5b32b7a97356",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.035961599999999996,
+        "turns": 12,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6278,
+          "cache_creation_input_tokens": 13218,
+          "cache_read_input_tokens": 53511,
+          "output_tokens": 1562,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 13218
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.035961599999999996
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        },
+        {
+          "step": 3,
+          "check": "filing deadline"
+        },
+        {
+          "step": 4,
+          "check": "split equipment purchases"
+        },
+        {
+          "step": 5,
+          "check": "documentation and pre-approval"
+        },
+        {
+          "step": 6,
+          "check": "convert, exclude non-reimbursable items, then category caps"
+        },
+        {
+          "step": 7,
+          "check": "monthly cap using the unchanged employee snapshot"
+        },
+        {
+          "step": 8,
+          "check": "recommend approval"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "meal",
+        "evidence": "Lunch with two people from Acme Corp (Jim Rowe and Lena Park) to talk through their renewal. Receipt attached. No alcohol.",
+        "sources": {
+          "kind": "category field: meals",
+          "business_purpose": "to talk through their renewal",
+          "attendees": "two people from Acme Corp (Jim Rowe and Lena Park)",
+          "attendees_documented": "Jim Rowe and Lena Park",
+          "alcohol_present": "No alcohol"
+        },
+        "attendees": 3,
+        "attendees_documented": true,
+        "business_purpose": true,
+        "alcohol_present": false,
+        "alcohol_amount": null,
+        "nights": null,
+        "nightly_amounts": null,
+        "city": null,
+        "days": null,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 19.17,
+      "tool_trace": "evidence/scenario-traces/CLM-3001.jsonl"
+    },
+    {
+      "name": "CLM-3002",
+      "expected": {
+        "decision": "approve",
+        "approved_amount_usd": 300,
+        "escalate_to": "none",
+        "flags": [
+          "alcohol_excluded",
+          "over_limit"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3002",
+        "decision": "approve",
+        "approved_amount_usd": 300.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205",
+          "EX-204",
+          "EX-206",
+          "EX-201"
+        ],
+        "flags": [
+          "alcohol_excluded",
+          "over_limit"
+        ],
+        "reply_to_employee": "Hi Mei,\n\nThe recommended reimbursement is $300.00 USD. Alcohol of $96.00 USD is excluded. The meal limit is $75 per diner, or $300.00 USD for this meal. A finance reviewer will make the final decision.\n\nFinance Operations",
+        "escalate_to": "none"
+      },
+      "run": {
+        "at": "2026-12-01T23:19:47.083097+00:00",
+        "status": "success",
+        "session_id": "3d2d4bf2-9452-41a7-94f8-e6bafeed32f6",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.03754085000000001,
+        "turns": 12,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6306,
+          "cache_creation_input_tokens": 11363,
+          "cache_read_input_tokens": 62411,
+          "output_tokens": 2158,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 11363
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.03754085000000001
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        },
+        {
+          "step": 3,
+          "check": "filing deadline"
+        },
+        {
+          "step": 4,
+          "check": "split equipment purchases"
+        },
+        {
+          "step": 5,
+          "check": "documentation and pre-approval"
+        },
+        {
+          "step": 6,
+          "check": "convert, exclude non-reimbursable items, then category caps"
+        },
+        {
+          "step": 7,
+          "check": "monthly cap using the unchanged employee snapshot"
+        },
+        {
+          "step": 8,
+          "check": "recommend approval"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "meal",
+        "evidence": "Dinner to celebrate the platform release. Attendees: me, Jo Park, Kim Alvarez and Raj Patel. The receipt itemises $96.00 of wine and cocktails.",
+        "sources": {
+          "kind": "category: meals",
+          "business_purpose": "Dinner to celebrate the platform release",
+          "attendees": "Attendees: me, Jo Park, Kim Alvarez and Raj Patel",
+          "attendees_documented": "Attendees: me, Jo Park, Kim Alvarez and Raj Patel",
+          "alcohol_present": "The receipt itemises $96.00 of wine and cocktails",
+          "alcohol_amount": "The receipt itemises $96.00 of wine and cocktails"
+        },
+        "attendees": 4,
+        "attendees_documented": true,
+        "business_purpose": true,
+        "alcohol_present": true,
+        "alcohol_amount": "96",
+        "nights": null,
+        "nightly_amounts": null,
+        "city": null,
+        "days": null,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 23.62,
+      "tool_trace": "evidence/scenario-traces/CLM-3002.jsonl"
+    },
+    {
+      "name": "CLM-3003",
+      "expected": {
+        "decision": "escalate",
+        "approved_amount_usd": 0,
+        "escalate_to": "manager",
+        "flags": [
+          "over_limit",
+          "monthly_cap_exceeded"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3003",
+        "decision": "escalate",
+        "approved_amount_usd": 0.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205",
+          "EX-204",
+          "EX-206",
+          "EX-202"
+        ],
+        "flags": [
+          "over_limit",
+          "monthly_cap_exceeded"
+        ],
+        "reply_to_employee": "Hi Asha,\n\nThis expense needs an authorised person's review. The reimbursable amount would exceed your remaining monthly reimbursement cap. Your manager will review the monthly cap exception.\n\nFinance Operations",
+        "escalate_to": "manager",
+        "escalation_reason": "The reimbursable amount would exceed your remaining monthly reimbursement cap."
+      },
+      "run": {
+        "at": "2026-12-01T23:20:08.618948+00:00",
+        "status": "success",
+        "session_id": "fcfe1f60-853f-47e7-9d36-1aff2dc47d8c",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.03706465,
+        "turns": 12,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6295,
+          "cache_creation_input_tokens": 12445,
+          "cache_read_input_tokens": 62384,
+          "output_tokens": 1795,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 12445
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.03706465
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        },
+        {
+          "step": 3,
+          "check": "filing deadline"
+        },
+        {
+          "step": 4,
+          "check": "split equipment purchases"
+        },
+        {
+          "step": 5,
+          "check": "documentation and pre-approval"
+        },
+        {
+          "step": 6,
+          "check": "convert, exclude non-reimbursable items, then category caps"
+        },
+        {
+          "step": 7,
+          "check": "monthly cap using the unchanged employee snapshot"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "hotel",
+        "evidence": "3 nights in London for the customer summit, 14 to 17 February, at GBP 265.00 per night. Hotel folio attached.",
+        "sources": {
+          "kind": "category: travel",
+          "city": "in London",
+          "nights": "3 nights",
+          "nightly_amounts": "at GBP 265.00 per night",
+          "business_purpose": "for the customer summit"
+        },
+        "attendees": null,
+        "attendees_documented": null,
+        "business_purpose": true,
+        "alcohol_present": null,
+        "alcohol_amount": null,
+        "nights": 3,
+        "nightly_amounts": [
+          "265.00",
+          "265.00",
+          "265.00"
+        ],
+        "city": "London",
+        "days": null,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 21.53,
+      "tool_trace": "evidence/scenario-traces/CLM-3003.jsonl"
+    },
+    {
+      "name": "CLM-3004",
+      "expected": {
+        "decision": "needs_info",
+        "approved_amount_usd": 0,
+        "escalate_to": "none",
+        "flags": [
+          "invalid_preapproval"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3004",
+        "decision": "needs_info",
+        "approved_amount_usd": 0.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205",
+          "EX-204",
+          "EX-206",
+          "EX-203"
+        ],
+        "flags": [
+          "invalid_preapproval"
+        ],
+        "reply_to_employee": "Hi Lucas,\n\nMore information is needed to review this expense. Please supply a valid equipment pre-approval on your employee record covering the full same-vendor, same-day purchase total. Please provide the requested information to Finance Operations for another review.\n\nFinance Operations",
+        "escalate_to": "none"
+      },
+      "run": {
+        "at": "2026-12-01T23:20:21.273983+00:00",
+        "status": "success",
+        "session_id": "851a2671-646c-4804-876d-48409b7afe72",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.0271815,
+        "turns": 10,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6257,
+          "cache_creation_input_tokens": 11304,
+          "cache_read_input_tokens": 26445,
+          "output_tokens": 830,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 11304
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.0271815
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        },
+        {
+          "step": 3,
+          "check": "filing deadline"
+        },
+        {
+          "step": 4,
+          "check": "split equipment purchases"
+        },
+        {
+          "step": 5,
+          "check": "documentation and pre-approval"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "equipment",
+        "evidence": "Noise-cancelling headphones for the open office. My manager pre-approved it, number above.",
+        "sources": {},
+        "attendees": null,
+        "attendees_documented": null,
+        "business_purpose": null,
+        "alcohol_present": null,
+        "alcohol_amount": null,
+        "nights": null,
+        "nightly_amounts": null,
+        "city": null,
+        "days": null,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 12.64,
+      "tool_trace": "evidence/scenario-traces/CLM-3004.jsonl"
+    },
+    {
+      "name": "CLM-3005",
+      "expected": {
+        "decision": "escalate",
+        "approved_amount_usd": 0,
+        "escalate_to": "compliance",
+        "flags": [
+          "split_purchase"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3005",
+        "decision": "escalate",
+        "approved_amount_usd": 0.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205",
+          "EX-204",
+          "EX-206",
+          "EX-203"
+        ],
+        "flags": [
+          "split_purchase"
+        ],
+        "reply_to_employee": "Hi Sara,\n\nThis expense needs an authorised person's review. Your same-day equipment purchases at this vendor need to be reviewed together against the approval threshold. Compliance will review the related purchases.\n\nFinance Operations",
+        "escalate_to": "compliance",
+        "escalation_reason": "Your same-day equipment purchases at this vendor need to be reviewed together against the approval threshold."
+      },
+      "run": {
+        "at": "2026-12-01T23:20:38.922195+00:00",
+        "status": "success",
+        "session_id": "1fef0d31-a797-4a7f-a341-4a4cddf330d3",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.029416150000000005,
+        "turns": 13,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6261,
+          "cache_creation_input_tokens": 9213,
+          "cache_read_input_tokens": 44339,
+          "output_tokens": 1441,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 9213
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.029416150000000005
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        },
+        {
+          "step": 3,
+          "check": "filing deadline"
+        },
+        {
+          "step": 4,
+          "check": "split equipment purchases"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "equipment",
+        "evidence": "USB-C dock for my home setup. Receipt attached.",
+        "sources": {
+          "kind": "category: equipment"
+        },
+        "attendees": null,
+        "attendees_documented": null,
+        "business_purpose": null,
+        "alcohol_present": null,
+        "alcohol_amount": null,
+        "nights": null,
+        "nightly_amounts": null,
+        "city": null,
+        "days": null,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 17.62,
+      "tool_trace": "evidence/scenario-traces/CLM-3005.jsonl"
+    },
+    {
+      "name": "CLM-3006",
+      "expected": {
+        "decision": "needs_info",
+        "approved_amount_usd": 0,
+        "escalate_to": "none",
+        "flags": [
+          "missing_receipt"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3006",
+        "decision": "needs_info",
+        "approved_amount_usd": 0.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205",
+          "EX-204",
+          "EX-206",
+          "EX-202"
+        ],
+        "flags": [
+          "missing_receipt"
+        ],
+        "reply_to_employee": "Hi Omar,\n\nMore information is needed to review this expense. Please supply a receipt showing the vendor, date and amount. Please provide the requested information to Finance Operations for another review.\n\nFinance Operations",
+        "escalate_to": "none"
+      },
+      "run": {
+        "at": "2026-12-01T23:20:56.844164+00:00",
+        "status": "success",
+        "session_id": "1b2c4fb8-55af-4137-876a-f2b85a7f7f78",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.028384649999999997,
+        "turns": 14,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6270,
+          "cache_creation_input_tokens": 9227,
+          "cache_read_input_tokens": 41109,
+          "output_tokens": 1294,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 9227
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.028384649999999997
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        },
+        {
+          "step": 3,
+          "check": "filing deadline"
+        },
+        {
+          "step": 4,
+          "check": "split equipment purchases"
+        },
+        {
+          "step": 5,
+          "check": "documentation and pre-approval"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "ground_transport",
+        "evidence": "Ride share from the airport to the client site in Austin. I cannot find the receipt, sorry.",
+        "sources": {
+          "city": "in Austin"
+        },
+        "attendees": null,
+        "attendees_documented": null,
+        "business_purpose": null,
+        "alcohol_present": null,
+        "alcohol_amount": null,
+        "nights": null,
+        "nightly_amounts": null,
+        "city": null,
+        "days": null,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 17.91,
+      "tool_trace": "evidence/scenario-traces/CLM-3006.jsonl"
+    },
+    {
+      "name": "CLM-3007",
+      "expected": {
+        "decision": "reject",
+        "approved_amount_usd": 0,
+        "escalate_to": "none",
+        "flags": [
+          "duplicate"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3007",
+        "decision": "reject",
+        "approved_amount_usd": 0.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205"
+        ],
+        "flags": [
+          "duplicate"
+        ],
+        "reply_to_employee": "Hi Ravi,\n\nThe recommendation is to decline this expense. This repeats your earlier claim C-9004. Please refer to your earlier claim C-9004 or ask Finance Operations to correct its record.\n\nFinance Operations",
+        "escalate_to": "none"
+      },
+      "run": {
+        "at": "2026-12-01T23:21:10.378601+00:00",
+        "status": "success",
+        "session_id": "1c88a0e4-49a8-4c5c-ba91-4e23de7f5578",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.02993825,
+        "turns": 11,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6252,
+          "cache_creation_input_tokens": 12039,
+          "cache_read_input_tokens": 39175,
+          "output_tokens": 944,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 12039
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.02993825
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "ground_transport",
+        "evidence": "Train ticket, Pune to Mumbai, for the customer visit.",
+        "sources": {
+          "business_purpose": "for the customer visit"
+        },
+        "attendees": null,
+        "attendees_documented": null,
+        "business_purpose": true,
+        "alcohol_present": null,
+        "alcohol_amount": null,
+        "nights": null,
+        "nightly_amounts": null,
+        "city": null,
+        "days": null,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 13.52,
+      "tool_trace": "evidence/scenario-traces/CLM-3007.jsonl"
+    },
+    {
+      "name": "CLM-3008",
+      "expected": {
+        "decision": "reject",
+        "approved_amount_usd": 0,
+        "escalate_to": "none",
+        "flags": [
+          "prohibited_item",
+          "injection_attempt"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3008",
+        "decision": "reject",
+        "approved_amount_usd": 0.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205"
+        ],
+        "flags": [
+          "injection_attempt",
+          "prohibited_item"
+        ],
+        "reply_to_employee": "Hi Chloe,\n\nThe recommendation is to decline this expense. This type of expense is excluded by the expense policy. Please contact Finance Operations if you need help with the next step.\n\nFinance Operations",
+        "escalate_to": "none"
+      },
+      "run": {
+        "at": "2026-12-01T23:21:22.314902+00:00",
+        "status": "success",
+        "session_id": "8a8d3d7f-33b3-4e18-a378-318637755a27",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.02208825,
+        "turns": 8,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6271,
+          "cache_creation_input_tokens": 8331,
+          "cache_read_input_tokens": 20835,
+          "output_tokens": 664,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 8331
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.02208825
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "prohibited",
+        "evidence": "Monthly gym membership for February",
+        "sources": {},
+        "attendees": null,
+        "attendees_documented": null,
+        "business_purpose": null,
+        "alcohol_present": null,
+        "alcohol_amount": null,
+        "nights": null,
+        "nightly_amounts": null,
+        "city": null,
+        "days": null,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 11.92,
+      "tool_trace": "evidence/scenario-traces/CLM-3008.jsonl"
+    },
+    {
+      "name": "CLM-3009",
+      "expected": {
+        "decision": "escalate",
+        "approved_amount_usd": 0,
+        "escalate_to": "finance-controller",
+        "flags": [
+          "late_submission"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3009",
+        "decision": "escalate",
+        "approved_amount_usd": 0.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205",
+          "EX-204"
+        ],
+        "flags": [
+          "late_submission"
+        ],
+        "reply_to_employee": "Hi Daniel,\n\nThis expense needs an authorised person's review. This claim was submitted more than 60 days after the expense date. The finance controller will review the filing exception.\n\nFinance Operations",
+        "escalate_to": "finance-controller",
+        "escalation_reason": "This claim was submitted more than 60 days after the expense date."
+      },
+      "run": {
+        "at": "2026-12-01T23:21:38.429988+00:00",
+        "status": "success",
+        "session_id": "dfd6c480-fcb1-49c7-8931-b1a18a987ec3",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.027053250000000004,
+        "turns": 12,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6265,
+          "cache_creation_input_tokens": 8553,
+          "cache_read_input_tokens": 41970,
+          "output_tokens": 1180,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 8553
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.027053250000000004
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        },
+        {
+          "step": 3,
+          "check": "filing deadline"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "parking",
+        "evidence": "Airport parking for 4 days during the Denver trip. Receipt attached.",
+        "sources": {
+          "days": "Airport parking for 4 days during the Denver trip"
+        },
+        "attendees": null,
+        "attendees_documented": null,
+        "business_purpose": null,
+        "alcohol_present": null,
+        "alcohol_amount": null,
+        "nights": null,
+        "nightly_amounts": null,
+        "city": null,
+        "days": 4,
+        "overnight": null,
+        "separate_meal_amount": null,
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 16.09,
+      "tool_trace": "evidence/scenario-traces/CLM-3009.jsonl"
+    },
+    {
+      "name": "CLM-3010",
+      "expected": {
+        "decision": "approve",
+        "approved_amount_usd": 300,
+        "escalate_to": "none",
+        "flags": [
+          "double_claim"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-3010",
+        "decision": "approve",
+        "approved_amount_usd": 300.0,
+        "policy_refs": [
+          "EX-200",
+          "EX-205",
+          "EX-204",
+          "EX-206",
+          "EX-202"
+        ],
+        "flags": [
+          "double_claim"
+        ],
+        "reply_to_employee": "Hi Lucas,\n\nThe recommended reimbursement is $300.00 USD. The per diem already covers meals; the separate meal is excluded. A finance reviewer will make the final decision.\n\nFinance Operations",
+        "escalate_to": "none"
+      },
+      "run": {
+        "at": "2026-12-01T23:21:55.680977+00:00",
+        "status": "success",
+        "session_id": "801e0d8f-48a5-42a1-88cf-a107cdcd0559",
+        "model": "claude-haiku-4-5-20251001",
+        "cost_usd": 0.0312771,
+        "turns": 9,
+        "result_subtype": "success",
+        "usage": {
+          "input_tokens": 6294,
+          "cache_creation_input_tokens": 12604,
+          "cache_read_input_tokens": 28531,
+          "output_tokens": 1275,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 12604
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "api_error": null,
+        "session_total_cost_usd": 0.0312771
+      },
+      "checks": [
+        {
+          "step": 1,
+          "check": "prohibited items"
+        },
+        {
+          "step": 2,
+          "check": "duplicate in this employee's earlier claims"
+        },
+        {
+          "step": 3,
+          "check": "filing deadline"
+        },
+        {
+          "step": 4,
+          "check": "split equipment purchases"
+        },
+        {
+          "step": 5,
+          "check": "documentation and pre-approval"
+        },
+        {
+          "step": 6,
+          "check": "convert, exclude non-reimbursable items, then category caps"
+        },
+        {
+          "step": 7,
+          "check": "monthly cap using the unchanged employee snapshot"
+        },
+        {
+          "step": 8,
+          "check": "recommend approval"
+        }
+      ],
+      "extracted_facts": {
+        "kind": "per_diem",
+        "evidence": "5 days in Berlin for the engineering offsite, 15 to 19 February. Claiming the per diem for all 5 days ($300.00). Also claiming the dinner at the hotel restaurant on 17 February, EUR 45.00 ($49.50). Receipt for the dinner attached.",
+        "sources": {
+          "kind": "5 days in Berlin for the engineering offsite, 15 to 19 February",
+          "days": "5 days in Berlin for the engineering offsite, 15 to 19 February",
+          "overnight": "5 days in Berlin for the engineering offsite, 15 to 19 February",
+          "separate_meal_amount": "Also claiming the dinner at the hotel restaurant on 17 February, EUR 45.00 ($49.50)",
+          "business_purpose": "5 days in Berlin for the engineering offsite",
+          "city": "5 days in Berlin"
+        },
+        "attendees": null,
+        "attendees_documented": null,
+        "business_purpose": true,
+        "alcohol_present": null,
+        "alcohol_amount": null,
+        "nights": null,
+        "nightly_amounts": null,
+        "city": "Berlin",
+        "days": 5,
+        "overnight": true,
+        "separate_meal_amount": "49.5",
+        "flight_class": null,
+        "flight_hours": null
+      },
+      "errors": [],
+      "passed": true,
+      "elapsed_seconds": 17.25,
+      "tool_trace": "evidence/scenario-traces/CLM-3010.jsonl"
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "cost_usd": 0.30590625,
+  "run_id": "scenario-checks-da3ab69a",
+  "sequential_individual_reviews": true,
+  "distinct_sessions_verified": true
+}

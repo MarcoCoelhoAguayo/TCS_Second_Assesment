@@ -4,16 +4,18 @@ from decimal import Decimal
 import json
 from pathlib import Path
 import shutil
-import sys
 
 import pytest
 from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
+from reviewer.agent import build_options
 from reviewer.engine import evaluate, money, safe_assistant_text
 from reviewer.models import Claim, Facts
-from reviewer.storage import ROOT, claim_path, intake, load_claim, read_json, session, write_json
-from reviewer.tools import ALLOWED, ReviewTools
+from reviewer.store import ROOT, claim_path, intake, load_claim, read_json, session, write_json
+from reviewer.config import ALLOWED
+from reviewer.hooks import build_hooks
+from reviewer.tools import ReviewTools
 
 
 @pytest.fixture
@@ -181,8 +183,9 @@ def test_session_state_persists(root):
 
 def test_hook_denies_every_nonallowlisted_tool(root):
     ctx = ReviewTools(root, "CLM-TEST", None, lambda e: None)
+    before_tool = build_hooks(ctx)["PreToolUse"][0].hooks[0]
     for name in ("Bash", "Read", "mcp__unknown__read", "Agent", "Skill"):
-        out = asyncio.run(ctx.pre_hook({"tool_name": name, "tool_input": {}}, "id", {}))
+        out = asyncio.run(before_tool({"tool_name": name, "tool_input": {}}, "id", {}))
         assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
     assert len(ALLOWED) == 7
 
@@ -197,10 +200,18 @@ def test_external_mcp_real_stdio_and_errors(root):
     c = intake(root, claim(7).model_dump(mode="json"), sample=True)
 
     async def exercise():
-        params = StdioServerParameters(command=sys.executable, args=["-m", "reviewer.inbox_mcp", "--root", str(root), "--claim-id", c.id], cwd=ROOT)
+        options = build_options(ReviewTools(root, c.id, None, lambda e: None), env={})
+        server = options.mcp_servers["inbox"]
+        # The real options must work even when cwd has no reviewer package.
+        params = StdioServerParameters(
+            command=server["command"], args=server["args"],
+            env=server["env"], cwd=root,
+        )
         async with stdio_client(params) as (reader, writer):
             async with ClientSession(reader, writer) as client:
                 await client.initialize()
+                tools = await client.list_tools()
+                assert tools.tools[0].annotations.read_only_hint is True
                 good = await client.call_tool("read_claim", {"claim_id": c.id})
                 data = json.loads(good.content[0].text)
                 assert data["claim"]["id"] == c.id
@@ -208,4 +219,8 @@ def test_external_mcp_real_stdio_and_errors(root):
                 assert json.loads(bad.content[0].text)["ok"] is False
                 unknown = await client.call_tool("read_claim", {"claim_id": "CLM-unknown"})
                 assert json.loads(unknown.content[0].text)["ok"] is False
+                missing_argument = await client.call_tool("read_claim", {})
+                assert missing_argument.is_error is True
+                retry = await client.call_tool("read_claim", {"claim_id": c.id})
+                assert json.loads(retry.content[0].text)["ok"] is True
     asyncio.run(exercise())

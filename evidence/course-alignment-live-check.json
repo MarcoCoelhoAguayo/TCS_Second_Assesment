@@ -1,0 +1,100 @@
+{
+  "claim_id": "CLM-3002",
+  "model": "claude-haiku-4-5-20251001",
+  "decision": {
+    "claim_id": "CLM-3002",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205",
+      "EX-204",
+      "EX-206",
+      "EX-201"
+    ],
+    "flags": [
+      "alcohol_excluded",
+      "over_limit"
+    ],
+    "reply_to_employee": "Hi Mei,\n\nThe recommended reimbursement is $300.00 USD. Alcohol of $96.00 USD is excluded. The meal limit is $75 per diner, or $300.00 USD for this meal. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none"
+  },
+  "same_sdk_session_after_reconnect": true,
+  "tool_names": [
+    "mcp__inbox__read_claim",
+    "mcp__review__employee",
+    "mcp__review__evaluate",
+    "mcp__review__history",
+    "mcp__review__policy",
+    "mcp__review__save_decision"
+  ],
+  "runs": [
+    {
+      "at": "2026-12-01T23:12:10.961815+00:00",
+      "status": "success",
+      "session_id": "eeac91cc-2bf3-4c74-af70-ebb5b69fecab",
+      "model": "claude-haiku-4-5-20251001",
+      "cost_usd": 0.0374414,
+      "turns": 12,
+      "result_subtype": "success",
+      "usage": {
+        "input_tokens": 6287,
+        "cache_creation_input_tokens": 11428,
+        "cache_read_input_tokens": 62194,
+        "output_tokens": 2130,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 11428
+        },
+        "inference_geo": "not_available",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "api_error": null,
+      "session_total_cost_usd": 0.0374414
+    },
+    {
+      "at": "2026-12-01T23:12:14.823397+00:00",
+      "status": "success",
+      "session_id": "eeac91cc-2bf3-4c74-af70-ebb5b69fecab",
+      "model": "claude-haiku-4-5-20251001",
+      "cost_usd": 0.004001649999999995,
+      "turns": 2,
+      "result_subtype": "success",
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 625,
+        "cache_read_input_tokens": 23124,
+        "output_tokens": 180,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 625
+        },
+        "inference_geo": "not_available",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "api_error": null,
+      "session_total_cost_usd": 0.041443049999999995
+    }
+  ],
+  "followup_answer": "Based on the saved claim CLM-3002:\n\n- **Original amount:** $412.50 USD\n- **Alcohol deduction:** $96.00 USD (itemised wine and cocktails)\n- **Recommended amount:** $300.00 USD\n\nThe recommendation reflects the $75-per-person meal limit for 4 attendees ($300.00 maximum), after removing the non-reimbursable alcohol."
+}

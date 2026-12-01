@@ -9,5 +9,5 @@ headless = true
 base = "light"
 primaryColor = "#204d83"
 backgroundColor = "#f6f7fb"
-secondaryBackgroundColor = "#eaf0f6"
+secondaryBackgroundColor = "#ffffff"
 textColor = "#142640"

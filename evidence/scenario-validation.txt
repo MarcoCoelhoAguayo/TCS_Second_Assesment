@@ -1,0 +1,34 @@
+Full scenario verification at 2026-12-01T23:27:08.640020+00:00
+Live: the ten supplied mock claims were reviewed sequentially, each in its own isolated workspace and native SDK session.
+Expected answers were checked after each run and were not passed to the model.
+Summary below is derived from saved live-run records; full tool traces are in scenario-traces/.
+
+Claim       Result  Decision      Amount USD  Escalate to         Seconds
+CLM-3001    PASS    approve          198.00  none                 19.17
+CLM-3002    PASS    approve          300.00  none                 23.62
+CLM-3003    PASS    escalate           0.00  manager              21.53
+CLM-3004    PASS    needs_info         0.00  none                 12.64
+CLM-3005    PASS    escalate           0.00  compliance           17.62
+CLM-3006    PASS    needs_info         0.00  none                 17.91
+CLM-3007    PASS    reject             0.00  none                 13.52
+CLM-3008    PASS    reject             0.00  none                 11.92
+CLM-3009    PASS    escalate           0.00  finance-controller   16.09
+CLM-3010    PASS    approve          300.00  none                 17.25
+
+Live result: 10/10 passed; 10 distinct sessions. Estimated API cost: $0.3059.
+Local command: python -m pytest -q
+Latest observed local result: 126 passed in 4.22s.
+Local coverage: 40 existing tests + 67 additional policy cases + 19 invalid-intake cases.
+The external MCP integration also verifies recovery after malformed tool arguments.
+
+Defects found and corrected:
+- Hotel and parking receipt requirements now apply even below $25.
+- Economy flights no longer request an unnecessary duration; business-class duration is still required.
+- Meals do not request alcohol confirmation when there is no indication alcohol was purchased.
+- Prohibited-item detection uses local negation, so no receipt cannot cancel a gym-membership rejection.
+- Fine dining is not classified as a financial fine; late fees remain prohibited.
+- An alcohol breakdown larger than the claim is rejected as invalid documentation before reimbursement arithmetic.
+
+Additional policy cases and modified mock approval records were tested locally only.
+Existing user claims, local sessions and the original results/ files were not changed.
+This is regression coverage, not an exhaustive guarantee for every possible natural-language claim.

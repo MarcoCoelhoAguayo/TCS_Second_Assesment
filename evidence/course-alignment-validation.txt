@@ -1,0 +1,15 @@
+Course-style organization verification at 2026-12-01T23:10:07.623691+00:00
+Reference: 07_Claude_Agent_SDK/Final_triage_app (configuration, agent, hooks, tools, store, stdio server and UI views).
+Checked a submission-only copy using installed dependencies, without .env, claim inbox/outbox, logs, sessions, native SDK history or instructor material.
+
+$ python -m pytest -q
+........................................                                 [100%]
+40 passed in 3.39s
+
+
+$ python scripts/score_results.py
+10/10 sample decisions match the documented interpretation
+
+System prompt text retained exactly; expense-policy engine behavior covered by all ten sample checks.
+Both Streamlit entry points render intake and the saved $300 dinner recommendation successfully.
+Additional live Anthropic verification passed after explicit approval: supplied mock CLM-3002 recommended at $300, both MCP servers used, and a fresh SDK client resumed the same native session and recalled the $412.50 original amount and $96 alcohol deduction. See course-alignment-live-check.json. Existing local claims and sessions were not used or changed.
